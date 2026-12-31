@@ -14,24 +14,25 @@ Planspiel WS 2026/27 | TU Chemnitz | Group 1 | 9Bow Tech
 ![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 
+![Kyudo: write one goal, the agents do the rest](kyudo/docs/screenshots/goal.png)
+
 ---
 
 ## Table of contents
 
 1. [About the project](#about-the-project)
 2. [Who it is for](#who-it-is-for)
-3. [Key features](#key-features)
-4. [The agents](#the-agents)
-5. [System architecture](#system-architecture)
-6. [How the agents work together](#how-the-agents-work-together)
-7. [Database design](#database-design)
-8. [Tech stack](#tech-stack)
-9. [Repository structure](#repository-structure)
-10. [Getting started](#getting-started)
-11. [Configuration](#configuration)
-12. [Testing](#testing)
-13. [Deployment](#deployment)
-14. [Security and privacy](#security-and-privacy)
+3. [The agents](#the-agents)
+4. [Architecture](#architecture)
+5. [Database design](#database-design)
+6. [Inside the app](#inside-the-app)
+7. [Tech stack](#tech-stack)
+8. [Repository structure](#repository-structure)
+9. [Getting started](#getting-started)
+10. [Configuration](#configuration)
+11. [Testing](#testing)
+12. [Deployment](#deployment)
+13. [Security and privacy](#security-and-privacy)
 
 ---
 
@@ -53,16 +54,6 @@ A research group works across many tools at once: GitLab for code, email for coo
 
 The first pilot runs with the VSR group at TU Chemnitz.
 
-## Key features
-
-- 🎯 **Goal in, plan out:** one sentence becomes a plan for the right agents.
-- ⚡ **Parallel agents:** research, project, teaching and student agents collect facts at the same time.
-- 🔎 **Sourced answers:** every agenda line and email shows where it came from and how confident Kyudo is.
-- ✅ **Human approval:** nothing is sent until a person approves, edits or rejects each item.
-- 📡 **Live progress:** watch every agent step in real time.
-- 🧠 **Group memory:** facts are stored in a knowledge graph you can explore in 2D and 3D.
-- 🛡️ **Privacy by design:** names and emails are hidden before any AI model sees them.
-
 ## The agents
 
 | # | Agent | Role |
@@ -79,157 +70,60 @@ The first pilot runs with the VSR group at TU Chemnitz.
 
 ---
 
-## System architecture
+## Architecture
 
-```mermaid
-flowchart LR
-    user(["👤 User"])
-    web["🖥️ Web App<br/>Next.js"]
-    api["⚙️ API<br/>FastAPI"]
-    worker["🤖 Agents<br/>LangGraph"]
-    db[("🐘 PostgreSQL")]
-    redis[("⚡ Redis")]
-    kg[("🧠 Knowledge Graph<br/>Fuseki")]
-    llm["✨ AI Models<br/>SAIA · VSR"]
-    tools["🔗 Group Tools<br/>GitLab · arXiv · Calendar"]
+### System overview
 
-    user --- web --- api
-    api --- db
-    api --- redis
-    redis --- worker
-    worker --- kg
-    worker --- llm
-    worker --- tools
-
-    classDef blue fill:#4F8EF7,stroke:#2B6CD4,color:#fff
-    classDef green fill:#34C38F,stroke:#1F9A6D,color:#fff
-    classDef purple fill:#8E6CEF,stroke:#6A4BC9,color:#fff
-    classDef orange fill:#F7A23B,stroke:#D4811C,color:#fff
-    classDef pink fill:#EF5DA8,stroke:#C93F87,color:#fff
-    class user,web blue
-    class api,worker green
-    class db,redis,kg purple
-    class llm pink
-    class tools orange
-```
+<p align="center">
+  <img src="kyudo/docs/diagrams/system-overview.png" alt="System overview" width="900">
+</p>
 
 | Part | What it does |
 |---|---|
-| 🖥️ **Web App** | Where users write goals, watch the agents and approve drafts |
-| ⚙️ **API** | Handles sign-in, starts runs and sends live updates to the browser |
-| 🤖 **Agents** | Run in the background and do the actual work |
-| 🐘 **PostgreSQL** | Stores users, runs, drafts and approvals |
-| ⚡ **Redis** | Job queue and live progress messages |
-| 🧠 **Knowledge Graph** | Stores every fact together with its source |
-| ✨ **AI Models** | University-hosted language models (SAIA by GWDG, VSR server) |
-| 🔗 **Group Tools** | Where the information comes from (read-only) |
+| **Browser UI** | Where users write goals, watch the agents and approve drafts |
+| **FastAPI** | Sign-in, starts runs, streams live progress to the browser (SSE) |
+| **LangGraph worker** | Runs the agents in the background, outside the web process |
+| **Redis** | Job queue, live progress messages, rate limits for the AI models |
+| **PostgreSQL** | Users, runs, drafts and approvals; saves paused runs so they survive restarts |
+| **Knowledge graph** | Every fact together with its source (Apache Jena Fuseki, RDF, PROV-O) |
+| **LLM router** | University-hosted language models; names are masked before anything is sent |
+| **Connectors** | Read-only access to GitLab, arXiv, DBLP, calendars and group files |
 
 All parts run in Docker containers behind a Caddy web server.
 
-## How the agents work together
+### The agent graph (what LangGraph executes)
 
-```mermaid
-flowchart TD
-    goal(["🎯 Goal"])
-    coord["🧭 Coordinator"]
-    research["📚 Research"]
-    project["🛠️ Project"]
-    teaching["🎓 Teaching"]
-    student["🧑‍🎓 Student"]
-    meeting["🗓️ Meeting"]
-    comm["✉️ Communication"]
-    evidence["🔍 Evidence Checker"]
-    approval["✋ Human Approval"]
-    done(["📤 Send"])
+<p align="center">
+  <img src="kyudo/docs/diagrams/agent-graph.png" alt="Agent graph" width="620">
+</p>
 
-    goal --- coord
-    coord --- research & project & teaching & student
-    research & project & teaching & student --- meeting
-    meeting --- comm --- evidence --- approval --- done
+1. **Plan:** the Coordinator reads the goal and sends one job to each agent it needs.
+2. **Collect:** the Research, Project, Teaching and Student agents work at the same time. Every finding keeps its source.
+3. **Write:** the Meeting, Communication and Issues steps turn the findings into an agenda, emails and GitLab issues.
+4. **Check:** the Evidence Checker removes every line without a source and shows it as struck through.
+5. **Approve:** the run pauses until a person approves, edits or rejects each item. Only approved items are sent.
 
-    classDef start fill:#4F8EF7,stroke:#2B6CD4,color:#fff
-    classDef lead fill:#8E6CEF,stroke:#6A4BC9,color:#fff
-    classDef collect fill:#34C38F,stroke:#1F9A6D,color:#fff
-    classDef write fill:#F7A23B,stroke:#D4811C,color:#fff
-    classDef check fill:#EF5DA8,stroke:#C93F87,color:#fff
-    class goal,done start
-    class coord lead
-    class research,project,teaching,student collect
-    class meeting,comm write
-    class evidence,approval check
-```
+### One run, end to end
 
-1. **Plan:** the Coordinator reads the goal and decides which agents are needed.
-2. **Collect:** the collecting agents (green) search the group's tools at the same time.
-3. **Write:** the Meeting and Communication agents turn the facts into an agenda and email drafts.
-4. **Check:** the Evidence Checker removes anything without a source.
-5. **Approve:** the run pauses until a person approves. Only approved items are sent.
+<p align="center">
+  <img src="kyudo/docs/diagrams/run-sequence.png" alt="One run, end to end" width="900">
+</p>
+
+### Provenance of a single fact
+
+<p align="center">
+  <img src="kyudo/docs/diagrams/fact-provenance.png" alt="Provenance of a single fact" width="900">
+</p>
+
+Every fact is stored in the knowledge graph with where it came from, which agent found it, when, and how sure Kyudo is. This chain is what the app's **"Why is this here?"** panel shows. The vocabulary is documented in [`kyudo/docs/kg/vocabulary.md`](kyudo/docs/kg/vocabulary.md).
 
 ---
 
 ## Database design
 
-```mermaid
-erDiagram
-    USERS ||--o{ MEMBERSHIPS : has
-    GROUPS ||--o{ MEMBERSHIPS : has
-    GROUPS ||--o{ CONNECTIONS : owns
-    GROUPS ||--o{ RUNS : owns
-    USERS ||--o{ RUNS : starts
-    RUNS ||--o{ RUN_EVENTS : logs
-    RUNS ||--|| DRAFTS : produces
-    RUNS ||--o{ APPROVALS : gets
-    USERS ||--o{ APPROVALS : makes
-
-    USERS {
-        uuid id PK
-        string email
-        string display_name
-        bool is_admin
-    }
-    GROUPS {
-        uuid id PK
-        string slug
-        string name
-    }
-    MEMBERSHIPS {
-        uuid user_id FK
-        uuid group_id FK
-        string role
-    }
-    CONNECTIONS {
-        uuid id PK
-        uuid group_id FK
-        string kind
-        bytes token_encrypted
-    }
-    RUNS {
-        string id PK
-        uuid group_id FK
-        text goal
-        string status
-        json plan
-    }
-    RUN_EVENTS {
-        int id PK
-        string run_id FK
-        string agent
-        string status
-        text message
-    }
-    DRAFTS {
-        uuid id PK
-        string run_id FK
-        json content
-        json checked
-    }
-    APPROVALS {
-        uuid id PK
-        string run_id FK
-        uuid user_id FK
-        string decision
-    }
-```
+<p align="center">
+  <img src="kyudo/docs/diagrams/database.png" alt="Database design" width="900">
+</p>
 
 | Table | Stores |
 |---|---|
@@ -246,14 +140,33 @@ Supporting tables: `audit_log` (who did what and when), `llm_calls` (usage of th
 
 ---
 
+## Inside the app
+
+**Live run.** The Coordinator plans the work, the collecting agents read the group's sources at the same time, and the agenda is written from the facts they found.
+
+![Live run](kyudo/docs/screenshots/live-run.png)
+
+**Review and approve.** Every line has a "Why is this here?" card with its source, the agent that found it and a confidence score. The Evidence Checker has already struck through a line no agent could source. Nothing is sent until you approve.
+
+![Inbox with the Why panel](kyudo/docs/screenshots/inbox-why.png)
+
+**Shared memory.** Each fact links back to its source and forward to every draft that uses it.
+
+![Shared memory](kyudo/docs/screenshots/memory.png)
+
+> All people and data in the demo are fictional.
+
+---
+
 ## Tech stack
 
 | Layer | Technologies |
 |---|---|
 | **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS, Three.js, Cytoscape.js |
 | **Backend** | Python 3.12, FastAPI, SQLAlchemy, Alembic, arq |
-| **AI / Agents** | LangGraph, LangChain, OpenAI-compatible models (SAIA, VSR, Ollama) |
-| **Data** | PostgreSQL 16 + pgvector, Redis 7, Apache Jena Fuseki (RDF) |
+| **AI / Agents** | LangGraph (`StateGraph`, `Send`, `interrupt`, Postgres checkpointer), LangChain, OpenAI-compatible models (SAIA, VSR, Ollama) |
+| **Knowledge graph** | Apache Jena Fuseki, RDF (rdflib), SPARQL, SHACL (pySHACL), W3C PROV-O |
+| **Data** | PostgreSQL 16 + pgvector, Redis 7 |
 | **Infrastructure** | Docker Compose, Caddy, AWS EC2, GitLab CI/CD, Vercel |
 | **Testing** | pytest, Vitest, Playwright, Ruff, mypy, ESLint |
 
@@ -271,7 +184,12 @@ Supporting tables: `audit_log` (who did what and when), `llm_calls` (usage of th
     │   ├── api/            # FastAPI backend and agents
     │   └── web/            # Next.js frontend
     ├── data/fixtures/      # fictional demo data
-    ├── docs/               # agent graph, vocabulary, security checklist
+    ├── docs/
+    │   ├── diagrams/       # README diagrams (Mermaid sources + PNG)
+    │   ├── screenshots/    # README screenshots
+    │   ├── adr/            # generated agent graph
+    │   ├── kg/             # knowledge-graph vocabulary
+    │   └── security/       # demo security checklist
     └── infra/              # Docker, Caddy and server scripts
 ```
 
