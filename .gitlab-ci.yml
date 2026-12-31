@@ -1,0 +1,180 @@
+stages:
+  - test
+  - deploy
+
+# One pipeline per change: merge-request pipelines for MRs, branch pipelines otherwise.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+variables:
+  STAGING_URL: https://staging.kyudo-9bowtech.de
+  PROD_URL: https://kyudo-9bowtech.de
+
+# --- Pitches (unchanged) -------------------------------------------------------------
+
+deploy_pitches:
+  stage: deploy
+  tags:
+    - docker
+  image: node:20-alpine
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - pitches/**/*
+  script:
+    - npm install --global vercel@latest
+    - vercel deploy pitches --prod --yes --token="$VERCEL_TOKEN"
+
+# Every MR gets a pipeline, so "Pipelines must succeed" never blocks MRs that only touch reports.
+mr_pipeline:
+  stage: test
+  tags: [docker]
+  image: alpine:3.22
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - echo "MR !$CI_MERGE_REQUEST_IID into $CI_MERGE_REQUEST_TARGET_BRANCH_NAME has a pipeline."
+
+# --- Kyudo: checks on every MR into dev and on dev/main ----------------------------------
+
+.kyudo_rules: &kyudo_rules
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "dev"
+      changes: [kyudo/**/*, .gitlab-ci.yml]
+    - if: $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"
+      changes: [kyudo/**/*, .gitlab-ci.yml]
+
+.api:
+  <<: *kyudo_rules
+  stage: test
+  tags: [docker]
+  image: ghcr.io/astral-sh/uv:0.13.13-python3.12-trixie-slim
+  variables:
+    UV_CACHE_DIR: $CI_PROJECT_DIR/.uv-cache
+    UV_LINK_MODE: copy
+    APP_ENV: test
+    LLM_MODE: fake
+  cache:
+    key:
+      files: [kyudo/apps/api/uv.lock]
+    paths: [.uv-cache]
+  before_script:
+    - cd kyudo/apps/api
+    - uv sync --frozen
+
+lint_api:
+  extends: .api
+  script:
+    - uv run ruff check .
+    - uv run ruff format --check .
+    - uv run mypy kyudo_api tests scripts
+
+test_api:
+  extends: .api
+  script:
+    - uv run pytest -q --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: kyudo/apps/api/report.xml
+
+.web:
+  <<: *kyudo_rules
+  stage: test
+  tags: [docker]
+  image: node:24-alpine
+  variables:
+    NEXT_TELEMETRY_DISABLED: "1"
+  cache:
+    key:
+      files: [kyudo/apps/web/package-lock.json]
+    paths: [kyudo/apps/web/.npm]
+  before_script:
+    - cd kyudo/apps/web
+    - npm ci --cache .npm --prefer-offline --no-audit --fund=false
+
+lint_web:
+  extends: .web
+  script:
+    - npm run lint
+    - npm run format:check
+
+typecheck_web:
+  extends: .web
+  script:
+    - npm run typecheck
+
+test_web:
+  extends: .web
+  script:
+    - npm run test
+
+build_web:
+  extends: .web
+  script:
+    - npm run build
+
+# --- Kyudo: deploy ------------------------------------------------------------------------
+# Needs protected, masked variables: SSH_PRIVATE_KEY (the CI key, base64 in one line),
+# SSH_KNOWN_HOSTS (output of ssh-keyscan for the server), SERVER_HOST, SERVER_USER.
+# The CI key can only run deploy.sh on the server (see infra/scripts/allow-ci-key.sh).
+
+# The TU runners may not open SSH connections to the internet, so the server deploys itself:
+# it asks GitLab every minute for new commits (infra/scripts/autodeploy.sh). These jobs only
+# wait until the site reports this pipeline's commit at /api/health (open, no login needed).
+.deploy:
+  stage: deploy
+  tags: [docker]
+  image: alpine:3.22
+  timeout: 30m
+  script:
+    - apk add --no-cache curl jq git >/dev/null
+    - |
+      echo "Waiting until $SITE_URL runs ${CI_COMMIT_SHORT_SHA} (the server checks GitLab every minute, a build takes a few minutes)."
+      live=""
+      for _ in $(seq 1 80); do
+        live="$(curl -fsS --max-time 10 "$SITE_URL/api/health" | jq -r '.commit // empty' || true)"
+        if [ "$live" = "$CI_COMMIT_SHA" ]; then
+          echo "Live: $SITE_URL runs ${CI_COMMIT_SHORT_SHA}."
+          exit 0
+        fi
+        # Merged again meanwhile: the server deploys only the newest commit, which contains this
+        # one, and the newer pipeline checks that deploy.
+        tip="$(git ls-remote "$CI_REPOSITORY_URL" "refs/heads/$CI_COMMIT_BRANCH" | cut -f1)"
+        if [ -n "$tip" ] && [ "$tip" != "$CI_COMMIT_SHA" ]; then
+          echo "Superseded: $CI_COMMIT_BRANCH is now at ${tip%"${tip#???????}"}, which includes ${CI_COMMIT_SHORT_SHA}. Its pipeline checks the deploy."
+          exit 0
+        fi
+        sleep 15
+      done
+      echo "Not live after 20 minutes (the site runs: ${live:-no answer})."
+      echo "On the server: journalctl -u kyudo-autodeploy -n 80"
+      exit 1
+
+deploy_staging:
+  extends: .deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+      changes: [kyudo/**/*, .gitlab-ci.yml]
+  variables:
+    SITE_URL: $STAGING_URL
+  environment:
+    name: staging
+    url: $STAGING_URL
+  resource_group: staging
+
+deploy_prod:
+  extends: .deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+      changes: [kyudo/**/*, .gitlab-ci.yml]
+  variables:
+    SITE_URL: $PROD_URL
+  environment:
+    name: production
+    url: $PROD_URL
+  resource_group: production

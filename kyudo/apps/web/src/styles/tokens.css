@@ -1,0 +1,202 @@
+/* Owner: M04 Khushi · Phase 1 (research-notebook palette by M01 Shiv) */
+/*
+ * Kyudo design tokens: the one place where colours, type, spacing, radii,
+ * focus and motion are decided. Components use them through the Tailwind
+ * names at the bottom (text-verified, bg-tint, rounded-chip …), never raw hex.
+ *
+ * The research notebook: ink blue on paper, ruled lines, sources in the margin. The logo keeps its
+ * coral and white face; coral marks only Kyudo itself (logo, Coordinator) and whatever is working
+ * right now. "No source" is a deep wine with a strike-through, never coral. One quiet hue per
+ * agent, always next to the agent's name. A light and a dark theme (html.dark).
+ */
+:root {
+  /* Paper and ink */
+  --ky-bg: #fafaf7; /* paper: the page */
+  --ky-card: #ffffff; /* windows, cards */
+  --ky-ink: #1f3a5f; /* ink blue: titles, buttons, numbers, the current page (11 : 1 on paper) */
+  --ky-on-ink: #ffffff; /* text on an ink button */
+  --ky-graphite: #33373d; /* body text (11.6 : 1 on paper) */
+  --ky-grey: #666c73; /* secondary text (5.3 : 1 on paper) */
+  --ky-grey-light: #8f949a; /* drawn lines and large text only */
+  --ky-border: #dcddd8; /* ruled lines */
+  --ky-border-strong: #c4c6bf; /* hover outlines */
+  --ky-tint: #eaf0f6; /* ink tint: hover, the selected line, kept facts */
+  --ky-sunken: #eaf0f6; /* wells and tracks share the tint */
+
+  /* The logo's coral: Kyudo, the Coordinator and "working now" only */
+  --ky-coral: #ef5e4b;
+  --ky-coral-tint: #fdeeeb; /* coral wash */
+  --ky-coral-deep: #b43a29; /* coral for small text (5.4 : 1 on paper) */
+  --ky-logo-face: #ffffff; /* the logo's face stays white in both themes */
+  --ky-print-ink: #1f3a5f; /* ink on white paper in both themes: the QR code stays scannable */
+
+  /* Verification states. "No source" is wine and always struck out. */
+  --ky-verified: #2f6b46;
+  --ky-verified-tint: #e5efe8;
+  --ky-not-checked: #666c73;
+  --ky-not-checked-tint: #eef0ee;
+  --ky-no-source: #9e2a2b;
+  --ky-no-source-tint: #f6e7e6;
+  --ky-suspicious: #855a12;
+  --ky-suspicious-tint: #f6eddc;
+
+  /* One quiet hue per agent: its dot, lane and tick. */
+  --ky-agent-coordinator: #ef5e4b;
+  --ky-agent-research: #2e7471;
+  --ky-agent-project: #3f68a3;
+  --ky-agent-teaching: #9c6e28;
+  --ky-agent-student: #4c7a4e;
+  --ky-agent-meeting: #7b5a3c;
+  --ky-agent-communication: #56677d;
+  --ky-agent-issues: #6a7a2c;
+  --ky-agent-evidence: #4a4f57;
+
+  /* Fonts (loaded by next/font in the root layout): Source Serif 4 for everything Kyudo writes
+     (titles, agenda lines, e-mails, facts, margin headings), IBM Plex Sans for the interface. */
+  --ky-font-heading: var(--font-serif), Georgia, serif;
+  --ky-font-body: var(--font-sans), system-ui, sans-serif;
+  --ky-font-letter: var(--font-serif), Georgia, serif;
+  --ky-font-wordmark: var(--font-serif), Georgia, serif;
+
+  /* Type scale. Serif: 76, 56, 42, 28, 21, 17 px. Sans: 16, 15, 13.5, 12.5 px. */
+  --ky-text-xs: 0.78125rem; /* 12.5 px */
+  --ky-text-sm: 0.84375rem; /* 13.5 px */
+  --ky-text-base: 1rem; /* 16 px body */
+  --ky-text-lg: 1.0625rem; /* 17 px */
+  --ky-text-xl: 1.3125rem; /* 21 px */
+  --ky-text-2xl: 1.75rem; /* 28 px */
+  --ky-text-3xl: 2.625rem; /* 42 px: page titles */
+  --ky-leading-tight: 1.15;
+  --ky-leading-body: 1.55;
+
+  /* Spacing: a 4 px rhythm */
+  --ky-space-1: 0.25rem;
+  --ky-space-2: 0.5rem;
+  --ky-space-3: 0.75rem;
+  --ky-space-4: 1rem;
+  --ky-space-6: 1.5rem;
+  --ky-space-8: 2rem;
+  --ky-space-12: 3rem;
+
+  /* Radii */
+  --ky-radius-xs: 4px; /* number badges */
+  --ky-radius-sm: 10px; /* buttons, inputs, small cards */
+  --ky-radius-md: 14px; /* windows, cards */
+  --ky-radius-lg: 16px; /* opened windows, panels */
+  --ky-radius-chip: 999px; /* pills, chips, avatars */
+
+  /* Depth: one soft ink shadow */
+  --ky-shadow-card: 0 1px 2px rgb(31 58 95 / 0.07), 0 12px 32px rgb(31 58 95 / 0.08);
+  --ky-shadow-raised: 0 24px 60px rgb(16 22 31 / 0.22);
+  --ky-shadow-coral: 0 0 0 4px color-mix(in srgb, var(--ky-coral) 28%, transparent);
+  --ky-shadow-sheet: 0 1px 2px rgb(31 58 95 / 0.07), 0 12px 32px rgb(31 58 95 / 0.08);
+
+  /* Border and focus ring */
+  --ky-border-width: 1px;
+  --ky-focus-ring-width: 2px;
+  --ky-focus-ring-offset: 3px;
+  --ky-focus-ring-color: var(--ky-ink);
+
+  /* Motion */
+  --ky-motion-fast: 160ms; /* press */
+  --ky-motion-base: 250ms; /* a path lights up */
+  --ky-motion-slow: 300ms;
+  --ky-motion-scene: 500ms; /* things arriving */
+  --ky-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ky-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ky-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ky-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  color-scheme: light;
+}
+
+/* The night notebook. */
+html.dark {
+  --ky-bg: #10161f;
+  --ky-card: #17202b;
+  --ky-ink: #afc6e6;
+  --ky-on-ink: #0e141c;
+  --ky-graphite: #e2e5e9;
+  --ky-grey: #9aa3ae;
+  --ky-grey-light: #6f7a87;
+  --ky-border: #283341;
+  --ky-border-strong: #3a4757;
+  --ky-tint: #1c2a3b;
+  --ky-sunken: #1c2a3b;
+  --ky-coral-tint: #3a211d;
+  --ky-coral-deep: #f2836f;
+  --ky-verified: #86b786;
+  --ky-verified-tint: #1d2e24;
+  --ky-not-checked: #9aa3ae;
+  --ky-not-checked-tint: #1f2833;
+  --ky-no-source: #ee8a84;
+  --ky-no-source-tint: #3a2124;
+  --ky-suspicious: #d6a65c;
+  --ky-suspicious-tint: #33291a;
+  --ky-agent-research: #5fb3ae;
+  --ky-agent-project: #86a9dc;
+  --ky-agent-teaching: #d6a65c;
+  --ky-agent-student: #86b786;
+  --ky-agent-meeting: #c49a73;
+  --ky-agent-communication: #9aaac0;
+  --ky-agent-issues: #afc06a;
+  --ky-agent-evidence: #a9afb8;
+  --ky-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.35);
+  --ky-shadow-sheet: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.35);
+  --ky-shadow-raised: 0 24px 60px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+/* People who ask for less motion get none from our tokens. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ky-motion-fast: 0ms;
+    --ky-motion-base: 0ms;
+    --ky-motion-slow: 0ms;
+    --ky-motion-scene: 0ms;
+  }
+}
+
+/* Tailwind names for the tokens above (the brand names live in globals.css). */
+@theme inline {
+  --color-line-strong: var(--ky-border-strong);
+  --color-sunken: var(--ky-sunken);
+  --color-tint: var(--ky-tint);
+  --color-graphite: var(--ky-graphite);
+  --color-on-ink: var(--ky-on-ink);
+  --color-verified: var(--ky-verified);
+  --color-verified-tint: var(--ky-verified-tint);
+  --color-not-checked: var(--ky-not-checked);
+  --color-not-checked-tint: var(--ky-not-checked-tint);
+  --color-no-source: var(--ky-no-source);
+  --color-no-source-tint: var(--ky-no-source-tint);
+  --color-suspicious: var(--ky-suspicious);
+  --color-suspicious-tint: var(--ky-suspicious-tint);
+  --color-coral-tint: var(--ky-coral-tint);
+  --color-coral-deep: var(--ky-coral-deep);
+  --color-logo-face: var(--ky-logo-face);
+  --color-print-ink: var(--ky-print-ink);
+  --color-agent-coordinator: var(--ky-agent-coordinator);
+  --color-agent-project: var(--ky-agent-project);
+  --color-agent-research: var(--ky-agent-research);
+  --color-agent-teaching: var(--ky-agent-teaching);
+  --color-agent-student: var(--ky-agent-student);
+  --color-agent-meeting: var(--ky-agent-meeting);
+  --color-agent-communication: var(--ky-agent-communication);
+  --color-agent-issues: var(--ky-agent-issues);
+  --color-agent-evidence: var(--ky-agent-evidence);
+  --radius-xs: var(--ky-radius-xs);
+  --radius-sm: var(--ky-radius-sm);
+  --radius-md: var(--ky-radius-md);
+  --radius-lg: var(--ky-radius-lg);
+  --radius-chip: var(--ky-radius-chip);
+  --radius-badge: var(--ky-radius-xs);
+  --shadow-card: var(--ky-shadow-card);
+  --shadow-raised: var(--ky-shadow-raised);
+  --shadow-coral: var(--ky-shadow-coral);
+  --shadow-sheet: var(--ky-shadow-sheet);
+  --ease-ky: var(--ky-ease-out);
+  --ease-ky-in-out: var(--ky-ease-in-out);
+  --ease-drawer: var(--ky-ease-drawer);
+  --ease-spring: var(--ky-ease-spring);
+}

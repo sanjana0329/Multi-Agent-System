@@ -1,0 +1,115 @@
+{
+"result":{
+"query":"semantic* web*",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"6.60"
+},
+"completions":{
+"@total":"4",
+"@computed":"4",
+"@sent":"4",
+"c":[
+{
+"@sc":"1",
+"@dc":"44",
+"@oc":"90",
+"@id":"83282",
+"text":"web"
+},
+{
+"@sc":"1",
+"@dc":"1",
+"@oc":"2",
+"@id":"83287",
+"text":"webdim4ls"
+},
+{
+"@sc":"1",
+"@dc":"1",
+"@oc":"2",
+"@id":"83299",
+"text":"webs"
+},
+{
+"@sc":"1",
+"@dc":"1",
+"@oc":"2",
+"@id":"83297",
+"text":"webpres"
+}
+]
+},
+"hits":{
+"@total":"44",
+"@computed":"44",
+"@sent":"10",
+"@first":"0",
+"hit":[{
+"@score":"10",
+"@id":"5332",
+"info":{"venue":"International Semantic Web Conference (ISWC)","acronym":"ISWC","type":"Conference or Workshop","url":"https://dblp.org/db/conf/semweb/index.html"},
+"url":"URL#5332"
+},
+{
+"@score":"6",
+"@id":"3579",
+"info":{"venue":"International Conference on Conceptual Modeling (ER)","acronym":"ER","type":"Conference or Workshop","url":"https://dblp.org/db/conf/er/index.html"},
+"url":"URL#3579"
+},
+{
+"@score":"5",
+"@id":"1883",
+"info":{"venue":"Extended Semantic Web Conference (ESWC)","acronym":"ESWC","type":"Conference or Workshop","url":"https://dblp.org/db/conf/esws/index.html"},
+"url":"URL#1883"
+},
+{
+"@score":"4",
+"@id":"3665",
+"info":{"venue":"International Conference on Database and Expert Systems Applications (DEXA)","acronym":"DEXA","type":"Conference or Workshop","url":"https://dblp.org/db/conf/dexa/index.html"},
+"url":"URL#3665"
+},
+{
+"@score":"4",
+"@id":"5619",
+"info":{"venue":"International Web Rule Symposium (RuleML)","acronym":"RuleML","type":"Conference or Workshop","url":"https://dblp.org/db/conf/ruleml/index.html"},
+"url":"URL#5619"
+},
+{
+"@score":"3",
+"@id":"903",
+"info":{"venue":"Chinese Conference on The Semantic Web and Web Science (CSWS)","acronym":"CSWS","type":"Conference or Workshop","url":"https://dblp.org/db/conf/csemws/index.html"},
+"url":"URL#903"
+},
+{
+"@score":"3",
+"@id":"4059",
+"info":{"venue":"International Conference on Information and Knowledge Management (CIKM)","acronym":"CIKM","type":"Conference or Workshop","url":"https://dblp.org/db/conf/cikm/index.html"},
+"url":"URL#4059"
+},
+{
+"@score":"3",
+"@id":"4171",
+"info":{"venue":"International Conference on Logic Programming (ICLP)","acronym":"ICLP","type":"Conference or Workshop","url":"https://dblp.org/db/conf/iclp/index.html"},
+"url":"URL#4171"
+},
+{
+"@score":"3",
+"@id":"4486",
+"info":{"venue":"International Conference on Semantic Web Applications and Tools for Health Care and Life Sciences (SWAT4HCLS)","acronym":"SWAT4HCLS","type":"Conference or Workshop","url":"https://dblp.org/db/conf/swat4ls/index.html"},
+"url":"URL#4486"
+},
+{
+"@score":"3",
+"@id":"6550",
+"info":{"venue":"Joint International Conference on Semantic Technology (JIST)","acronym":"JIST","type":"Conference or Workshop","url":"https://dblp.org/db/conf/aswc/index.html"},
+"url":"URL#6550"
+}
+]
+}
+}
+}

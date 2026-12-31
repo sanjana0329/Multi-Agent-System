@@ -1,0 +1,32 @@
+# Fictional demo research group. Every person and address here is invented.
+# `people` entries have exactly the fields of the Person contract.
+group:
+  id: vsr-demo
+  name: Demo research group
+  meeting:
+    weekday: Thursday
+    time: "10:00"
+    room: Room 1/B201
+    calendar: calendar/group.ics
+  gitlab_project: https://gitlab.example.org/vsr-demo/kyudo-demo
+people:
+  - id: P1
+    display_name: Clara Weber
+    role: professor
+    email: clara.weber@example.org
+  - id: P2
+    display_name: Jonas Becker
+    role: phd
+    email: jonas.becker@example.org
+  - id: P3
+    display_name: Anna Müller
+    role: thesis_student
+    email: anna.mueller@example.org
+  - id: P4
+    display_name: Lena Schmidt
+    role: student_assistant
+    email: lena.schmidt@example.org
+  - id: P5
+    display_name: Khushal Senghani
+    role: thesis_student
+    email: khushal.senghani@example.org

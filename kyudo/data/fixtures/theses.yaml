@@ -1,0 +1,33 @@
+# Fictional thesis milestones. Dates are Europe/Berlin calendar days.
+# Demo week: Mon 14 Dec 2026 - Sun 20 Dec 2026.
+source_label: theses.yaml
+source_url: https://files.example.org/vsr-demo/theses.yaml
+theses:
+  - id: thesis-p3
+    student: P3
+    supervisor: P1
+    type: master
+    title: Provenance badges for research dashboards
+    milestones:
+      - id: thesis-p3-abstract
+        title: Abstract
+        due: 2026-12-18          # Fri 18 Dec - inside the demo week
+        done: false
+      - id: thesis-p3-draft
+        title: First full draft
+        due: 2027-02-26
+        done: false
+  - id: thesis-p5
+    student: P5
+    supervisor: P2
+    type: bachelor
+    title: Recurring calendar events in knowledge graphs
+    milestones:
+      - id: thesis-p5-registration
+        title: Registration
+        due: 2026-11-20
+        done: true
+      - id: thesis-p5-outline
+        title: Outline
+        due: 2026-12-11          # Fri 11 Dec - overdue by 3 days on Mon 14 Dec
+        done: false

@@ -1,0 +1,18 @@
+# Local entry point: the same routing as production, without TLS.
+:80 {
+	encode zstd gzip
+
+	# Server-sent events must not be buffered.
+	@events path_regexp ^/api/runs/[^/]+/events$
+	handle @events {
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

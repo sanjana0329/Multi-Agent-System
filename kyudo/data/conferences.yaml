@@ -1,0 +1,250 @@
+# Conference catalogue for Paper Journey (VSR group: web engineering, semantic web,
+# provenance, knowledge graphs, software engineering).
+#
+# Rules for every entry:
+# - Every value comes from the official page named in its comment. Nothing is guessed.
+# - next_deadline: the next full-paper deadline that is still ahead (YYYY-MM-DD), or `tba`
+#   when the next edition has not published one. Abstract deadlines are noted in comments.
+# - page_limit / review_type: from the current call; null / `tba` when no call is published.
+# - core_rank: from the ICORE2026 ranking on portal.core.edu.au (checked by hand, matching the
+#   conference title); `unranked` when the portal lists no such conference, `unknown` until
+#   checked.
+# - topics: from the call's topics of interest; where no call is published yet, from the
+#   official conference name.
+# - checked_on: the day the entry was checked against its official page.
+
+# ICWE 2027, Izola, Slovenia, 15-18 June 2027. Abstract due 8 Feb 2027.
+# Source: https://icwe2027.webengineering.org/ and its research track call.
+# Review type is not stated on the call.
+- name: International Conference on Web Engineering
+  acronym: ICWE
+  url: https://icwe2027.webengineering.org/
+  cfp_url: https://icwe2027.webengineering.org/call-for-contributions/research-track/
+  next_deadline: 2027-02-15
+  page_limit: 15
+  review_type: not stated
+  core_rank: B
+  topics:
+    - web engineering
+    - web application modeling and engineering
+    - agentic web
+    - conversational web
+    - web security, identity, trust and privacy engineering
+  checked_on: 2026-12-10
+
+# ESWC 2027, Limassol, Cyprus, 23-27 May 2027. Abstract due 10 Dec 2026, 23:59 AoE.
+# Source: https://2027.eswc-conferences.org/calls/papers-research-track
+# 15 pages excluding references.
+- name: European Semantic Web Conference
+  acronym: ESWC
+  url: https://2027.eswc-conferences.org/calls/contributions-eswc
+  cfp_url: https://2027.eswc-conferences.org/calls/papers-research-track
+  next_deadline: 2026-12-17
+  page_limit: 15
+  review_type: double-anonymous
+  core_rank: B
+  topics:
+    - semantic web
+    - knowledge graphs
+    - ontologies
+    - knowledge graph construction
+    - provenance
+  checked_on: 2026-12-10
+
+# WebSci'27, Singapore, 25-28 May 2027. No separate abstract deadline.
+# Source: https://websci27.webscience.org/call-for-papers
+# Full papers 6-10 pages including references.
+- name: ACM Web Science Conference
+  acronym: WebSci
+  url: https://websci27.webscience.org/
+  cfp_url: https://websci27.webscience.org/call-for-papers
+  next_deadline: 2026-12-15
+  page_limit: 10
+  review_type: double-blind
+  core_rank: unranked
+  topics:
+    - web science
+    - infrastructure, architecture and evolution of the web
+    - ai agents on the web
+    - fairness
+  checked_on: 2026-12-10
+
+# MODELS 2027, Budapest, Hungary. Abstract due 12 Mar 2027, 23:59 AoE.
+# Source: https://conf.researchr.org/track/models-2027/models-2027-research-papers
+# 10 pages main text + 2 pages references. Foundations Track is double-anonymous.
+- name: Model Driven Engineering Languages and Systems
+  acronym: MODELS
+  url: https://conf.researchr.org/home/models-2027
+  cfp_url: https://conf.researchr.org/track/models-2027/models-2027-research-papers
+  next_deadline: 2027-03-19
+  page_limit: 10
+  review_type: double-anonymous
+  core_rank: A
+  topics:
+    - model-driven engineering
+    - modeling languages
+    - software engineering
+  checked_on: 2026-12-10
+
+# The Web Conference 2027, Dublin, Ireland. Research papers were due 25 Oct 2026 (passed);
+# the 2028 call is not published yet.
+# Source: https://www2027.thewebconf.org/research-track-papers/
+# Long papers: 8 pages main text (max. 12 in total with references and appendix).
+# Topics: from the conference name (the call is organised by tracks, not a topic list).
+- name: The Web Conference
+  acronym: WWW
+  url: https://www2027.thewebconf.org/
+  cfp_url: https://www2027.thewebconf.org/research-track-papers/
+  next_deadline: tba
+  page_limit: 8
+  review_type: double-blind
+  core_rank: unknown
+  topics:
+    - world wide web
+    - web research
+  checked_on: 2026-12-10
+
+# ICSE 2027, Dublin. Research track was due 30 Jun 2026 (passed); ICSE 2028 not published yet.
+# Source: https://conf.researchr.org/track/icse-2027/icse-2027-research-track
+# 10 pages main text + 2 pages references.
+- name: International Conference on Software Engineering
+  acronym: ICSE
+  url: https://conf.researchr.org/dates/icse-2027
+  cfp_url: https://conf.researchr.org/track/icse-2027/icse-2027-research-track
+  next_deadline: tba
+  page_limit: 10
+  review_type: double-anonymous
+  core_rank: unknown
+  topics:
+    - software engineering
+  checked_on: 2026-12-10
+
+# ISWC 2027, Montevideo, Uruguay, 24-28 Oct 2027. Page says "More information coming soon."
+# Source: https://iswc2027.semanticweb.org/
+- name: International Semantic Web Conference
+  acronym: ISWC
+  url: https://iswc2027.semanticweb.org/
+  cfp_url: https://iswc2027.semanticweb.org/
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - semantic web
+  checked_on: 2026-12-10
+
+# SEMANTiCS 2027, Bologna, 6-8 Sep 2027. No call published yet.
+# Source: https://2027.semantics.cc/
+- name: International Conference on Semantic Systems
+  acronym: SEMANTiCS
+  url: https://2027.semantics.cc/
+  cfp_url: https://2027.semantics.cc/
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - semantic systems
+    - semantic web
+  checked_on: 2026-12-10
+
+# ACM Hypertext 2027: the edition page says "Coming soon!".
+# Source: https://ht.acm.org/ and https://ht.acm.org/ht2027
+- name: ACM Conference on Hypertext
+  acronym: HT
+  url: https://ht.acm.org/
+  cfp_url: https://ht.acm.org/ht2027
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - hypertext
+  checked_on: 2026-12-10
+
+# K-CAP 2027, Pittsburgh, PA, USA, 13-15 Sep 2027 (co-located with NeSy 2027).
+# The page says the calls "will be announced soon".
+# Source: https://www.k-cap.org/2027/index.html
+- name: International Conference on Knowledge Capture
+  acronym: K-CAP
+  url: https://www.k-cap.org/
+  cfp_url: https://www.k-cap.org/2027/index.html
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - knowledge capture
+  checked_on: 2026-12-10
+
+# TaPP (part of ProvenanceWeek, "collocated events around data provenance").
+# The newest listed edition is ProvenanceWeek 2025; no next edition is announced.
+# Source: https://provenanceweek.org/
+- name: Workshop on the Theory and Practice of Provenance
+  acronym: TaPP
+  url: https://provenanceweek.org/
+  cfp_url: https://provenanceweek.org/
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - provenance
+    - data provenance
+  checked_on: 2026-12-10
+
+# WISE: the newest official site is WISE 2026 (Venice, 1-5 Nov 2026); no 2027 edition is
+# announced there. Source: https://conferences.sigappfr.org/wise2026/
+- name: International Conference on Web Information Systems Engineering
+  acronym: WISE
+  url: https://conferences.sigappfr.org/wise2026/
+  cfp_url: https://conferences.sigappfr.org/wise2026/
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - web information systems engineering
+  checked_on: 2026-12-10
+
+# ER: the series site lists ER 2026 as the newest edition; ER 2027 is not announced.
+# Source: https://conceptualmodeling.org/
+- name: International Conference on Conceptual Modeling
+  acronym: ER
+  url: https://conceptualmodeling.org/
+  cfp_url: https://conceptualmodeling.org/
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - conceptual modeling
+  checked_on: 2026-12-10
+
+# ICSOC: icsoc.org currently forwards to ICSOC 2026 (Lodz, 1-4 Dec 2026); ICSOC 2027 is not
+# announced. Source: https://icsoc.org/
+- name: International Conference on Service-Oriented Computing
+  acronym: ICSOC
+  url: https://icsoc.org/
+  cfp_url: https://icsoc.org/
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - service-oriented computing
+  checked_on: 2026-12-10
+
+# TPDL 2027, San Servolo Island, Venice, Italy, 27-29 Sep 2027 (co-located with ADBIS 2027).
+# No full-paper deadline published yet. Source: https://tpdl.eu/editions/2027/index.html
+- name: International Conference on Theory and Practice of Digital Libraries
+  acronym: TPDL
+  url: https://tpdl.eu/
+  cfp_url: https://tpdl.eu/editions/2027/index.html
+  next_deadline: tba
+  page_limit: null
+  review_type: tba
+  core_rank: unknown
+  topics:
+    - digital libraries
+  checked_on: 2026-12-10

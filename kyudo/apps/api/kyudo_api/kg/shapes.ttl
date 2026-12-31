@@ -1,0 +1,125 @@
+# Owner: M09 Tirth · Phase 1
+# Kyudo vocabulary (ky: terms) and the SHACL shape for findings.
+# PROV-O covers source, agent and time; ky: only adds what PROV-O does not have.
+# Human guide: kyudo/docs/kg/vocabulary.md
+
+@prefix ky:   <https://9bow-tech.de/kyudo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# Classes: every finding is a prov:Entity, so PROV-O links apply to it.
+# ---------------------------------------------------------------------------
+
+ky:Paper a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Paper" ;
+    rdfs:comment "A publication found on arXiv or DBLP." .
+
+ky:Issue a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Issue" ;
+    rdfs:comment "A GitLab issue: a bug, task or question in a project." .
+
+ky:MergeRequest a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Merge request" ;
+    rdfs:comment "A GitLab merge request: proposed code waiting for review." .
+
+ky:Deadline a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Deadline" ;
+    rdfs:comment "A date by which something must be handed in." .
+
+ky:Event a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Event" ;
+    rdfs:comment "A calendar entry such as a meeting, talk or lecture." .
+
+ky:ThesisMilestone a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Thesis milestone" ;
+    rdfs:comment "A step in a student's thesis, such as the abstract or the final hand-in." .
+
+ky:ActionItem a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Action item" ;
+    rdfs:comment "A task someone agreed to do, taken from meeting minutes." .
+
+ky:Conference a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Conference" ;
+    rdfs:comment "A conference or workshop the group may submit to." .
+
+ky:AgendaItem a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "Agenda item" ;
+    rdfs:comment "One line of a meeting agenda, built from one or more findings." .
+
+# ---------------------------------------------------------------------------
+# Properties PROV-O does not have.
+# ---------------------------------------------------------------------------
+
+ky:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence" ;
+    rdfs:comment "How sure we are that the fact is right, from 0 (not at all) to 1 (certain)." ;
+    rdfs:range xsd:decimal .
+
+ky:verification a owl:DatatypeProperty ;
+    rdfs:label "verification" ;
+    rdfs:comment "The Evidence Checker's result: verified, not_checked, no_source or suspicious." ;
+    rdfs:range xsd:string .
+
+ky:dueDate a owl:DatatypeProperty ;
+    rdfs:label "due date" ;
+    rdfs:comment "The day the fact is due, if it has one." ;
+    rdfs:range xsd:date .
+
+ky:about a owl:ObjectProperty ;
+    rdfs:label "about" ;
+    rdfs:comment "Links a fact or agenda item to the person or thing it is about." .
+
+ky:reason a owl:DatatypeProperty ;
+    rdfs:label "reason" ;
+    rdfs:comment "Why the fact matters, in plain words, e.g. 'due Fri 18 Dec'." ;
+    rdfs:range xsd:string .
+
+# ---------------------------------------------------------------------------
+# Shape: "No source, no statement" as a rule the machine checks.
+# ---------------------------------------------------------------------------
+
+ky:FindingShape
+    a sh:NodeShape ;
+    rdfs:label "Finding shape" ;
+    rdfs:comment "Every finding names its source, the agent that found it, when, and how sure we are." ;
+    sh:targetClass ky:Paper, ky:Issue, ky:MergeRequest, ky:Deadline, ky:Event,
+        ky:ThesisMilestone, ky:ActionItem, ky:Conference ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:name "source" ;
+        sh:message "No source, no statement: a finding needs exactly one source link." ;
+    ] ;
+    sh:property [
+        sh:path prov:wasAttributedTo ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:name "agent" ;
+        sh:message "A finding needs exactly one agent that found it." ;
+    ] ;
+    sh:property [
+        sh:path prov:generatedAtTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ;
+        sh:name "retrieved at" ;
+        sh:message "A finding needs exactly one retrieval time (xsd:dateTime with a timezone)." ;
+    ] ;
+    sh:property [
+        sh:path ky:confidence ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1 ;
+        sh:name "confidence" ;
+        sh:message "A finding needs exactly one confidence between 0 and 1." ;
+    ] .

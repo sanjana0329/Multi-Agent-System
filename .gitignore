@@ -1,0 +1,20 @@
+# Secrets
+kyudo/.env
+
+# Python
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+
+# Web
+**/node_modules
+**/.next
+kyudo/apps/web/test-results
+kyudo/apps/web/playwright-report
+kyudo/apps/web/next-env.d.ts
+**/*.tsbuildinfo
+
+# OS
+.DS_Store

@@ -1,0 +1,30 @@
+# Fictional course run by the group. Deadlines are Europe/Berlin local time.
+source_label: course.yaml
+source_url: https://files.example.org/vsr-demo/course.yaml
+course:
+  id: web-eng-demo
+  name: Web Engineering (demo course)
+  term: WS 2026/27
+  lecturer: P1
+  tutors: [P2, P4]
+  calendar: calendar/course.ics
+  calendar_url: https://files.example.org/vsr-demo/calendar/course.ics
+  url: https://teaching.example.org/web-eng-demo
+sheets:
+  - id: sheet-06
+    title: Exercise sheet 6 - REST APIs
+    released: 2026-12-02
+    due: 2026-12-09T23:59:00+01:00
+  - id: sheet-07
+    title: Exercise sheet 7 - Linked Data
+    released: 2026-12-09
+    due: 2026-12-16T23:59:00+01:00   # Wed 16 Dec - inside the demo week
+  - id: sheet-08
+    title: Exercise sheet 8 - SPARQL
+    released: 2026-12-16
+    due: 2027-01-13T23:59:00+01:00
+dates:
+  - id: course-break
+    title: No lecture - winter break
+    start: 2026-12-21
+    end: 2027-01-03

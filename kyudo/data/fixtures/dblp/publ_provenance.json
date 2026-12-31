@@ -1,0 +1,221 @@
+{
+"result":{
+"query":"provenance* knowledge* graph*",
+"status":{
+"@code":"200",
+"text":"OK"
+},
+"time":{
+"@unit":"msecs",
+"text":"46.95"
+},
+"completions":{
+"@total":"2",
+"@computed":"2",
+"@sent":"2",
+"c":[
+{
+"@sc":"21",
+"@dc":"21",
+"@oc":"21",
+"@id":"72583357",
+"text":"graphs"
+},
+{
+"@sc":"19",
+"@dc":"19",
+"@oc":"19",
+"@id":"72582369",
+"text":"graph"
+}
+]
+},
+"hits":{
+"@total":"39",
+"@computed":"39",
+"@sent":"30",
+"@first":"0",
+"hit":[{
+"@score":"4",
+"@id":"3271594",
+"info":{"authors":{"author":[{"@pid":"170/2681","text":"Leslie F. Sikos"},{"@pid":"216/9448","text":"Dean Philp"}]},"title":"Provenance-Aware Knowledge Representation: A Survey of Data Models and Contextualized Knowledge Graphs.","venue":"Data Sci. Eng.","volume":"5","number":"3","pages":"293-316","year":"2020","type":"Journal Articles","access":"open","key":"journals/dase/SikosP20","doi":"10.1007/S41019-020-00118-0","ee":"https://doi.org/10.1007/s41019-020-00118-0","url":"https://dblp.org/rec/journals/dase/SikosP20"},
+"url":"URL#3271594"
+},
+{
+"@score":"4",
+"@id":"3466798",
+"info":{"authors":{"author":{"@pid":"183/0564","text":"Andreas Kuczera"}},"title":"TEI Beyond XML - Digital Scholarly Editions as Provenance Knowledge Graphs 101.","venue":"GRAPH","pages":"101","year":"2020","type":"Conference and Workshop Papers","access":"open","key":"conf/graph/Kuczera20","ee":"https://ceur-ws.org/Vol-3110/paper6.pdf","url":"https://dblp.org/rec/conf/graph/Kuczera20"},
+"url":"URL#3466798"
+},
+{
+"@score":"3",
+"@id":"52393",
+"info":{"authors":{"author":[{"@pid":"241/6648","text":"Mingjun Ma"},{"@pid":"397/7557","text":"Saisai Hu"},{"@pid":"153/5745","text":"Tiantian Zhu"},{"@pid":"451/5331","text":"Yitian Lin"},{"@pid":"174/9967","text":"Jiachen Sun"},{"@pid":"191/8659","text":"Zhengqiu Weng"},{"@pid":"173/2850","text":"Dehao Li"},{"@pid":"14/9919","text":"Yajie Zhang"}]},"title":"MuSK: Multi-scale knowledge learning for provenance-graph anomaly detection.","venue":"Comput. Networks","volume":"289","pages":"112728","year":"2026","type":"Journal Articles","access":"closed","key":"journals/cn/MaHZLSWLZ26","doi":"10.1016/J.COMNET.2026.112728","ee":"https://doi.org/10.1016/j.comnet.2026.112728","url":"https://dblp.org/rec/journals/cn/MaHZLSWLZ26"},
+"url":"URL#52393"
+},
+{
+"@score":"3",
+"@id":"56688",
+"info":{"authors":{"author":[{"@pid":"264/1748","text":"Yuzhao Yang"},{"@pid":"172/2689","text":"Genlang Chen"},{"@pid":"432/0685","text":"Binhua He"},{"@pid":"88/5320-22","text":"Yan Zhao 0022"}]},"title":"Grounded Knowledge Graph Extraction via LLMs: An Anchor-Constrained Framework with Provenance Tracking.","venue":"Comput.","volume":"15","number":"3","year":"2026","type":"Journal Articles","access":"open","key":"journals/computers/YangCHZ26","doi":"10.3390/COMPUTERS15030178","ee":"https://doi.org/10.3390/computers15030178","url":"https://dblp.org/rec/journals/computers/YangCHZ26"},
+"url":"URL#56688"
+},
+{
+"@score":"3",
+"@id":"272305",
+"info":{"authors":{"author":[{"@pid":"199/2894","text":"Sarah Binta Alam Shoilee"},{"@pid":"11/1151","text":"Victor de Boer"},{"@pid":"v/JaccovanOssenbruggen","text":"Jacco van Ossenbruggen"},{"@pid":"132/4782","text":"Susan Legêne"}]},"title":"From Historical Tabular Image to Knowledge Graphs: A Provenance-Aware Modular Pipeline.","venue":"HHAI","pages":"330-343","year":"2026","type":"Conference and Workshop Papers","access":"closed","key":"conf/hhai/ShoileeBOL26","doi":"10.3233/FAIA260519","ee":"https://doi.org/10.3233/FAIA260519","url":"https://dblp.org/rec/conf/hhai/ShoileeBOL26"},
+"url":"URL#272305"
+},
+{
+"@score":"3",
+"@id":"301597",
+"info":{"authors":{"author":{"@pid":"82/7475","text":"Vikash Kumar"}},"title":"SynthLineage: Submodular-Guided Corpus Distillation and Knowledge Graph Provenance for Collapse-Resistant LLM Fine-Tuning.","venue":"IRI","pages":"466-471","year":"2026","type":"Conference and Workshop Papers","access":"closed","key":"conf/iri/Kumar26","doi":"10.1109/IRI69576.2026.00092","ee":"https://doi.org/10.1109/IRI69576.2026.00092","url":"https://dblp.org/rec/conf/iri/Kumar26"},
+"url":"URL#301597"
+},
+{
+"@score":"3",
+"@id":"311896",
+"info":{"authors":{"author":[{"@pid":"418/7469","text":"Florian Hahn 0004"},{"@pid":"96/4389-1","text":"Michael Martin 0001"},{"@pid":"445/0120","text":"Eric Engels"}]},"title":"From Federal Heterogeneity to Reproducible Analytics: A Provenance-Aware Knowledge Graph for Cross-Portal Comparability of German Open Government Data.","venue":"KGCW@ESWC","pages":"21-26","year":"2026","type":"Conference and Workshop Papers","access":"open","key":"conf/kgcw/HahnME26","ee":"https://ceur-ws.org/Vol-4245/paper4.pdf","url":"https://dblp.org/rec/conf/kgcw/HahnME26"},
+"url":"URL#311896"
+},
+{
+"@score":"3",
+"@id":"327517",
+"info":{"authors":{"author":[{"@pid":"19/3756","text":"Milan Markovic"},{"@pid":"444/9216","text":"Goutham Indukuri"},{"@pid":"64/1429","text":"Somayajulu Sripada 0001"},{"@pid":"424/7781","text":"Colby J. Vorland"},{"@pid":"283/6062","text":"Jack Wilkinson"},{"@pid":"444/8058","text":"Clare Robertson"},{"@pid":"272/4071","text":"Mark Bolland"},{"@pid":"272/4041","text":"Andrew Grey"},{"@pid":"444/9736","text":"Miriam Brazzelli"},{"@pid":"272/4025","text":"Alison Avenell"}]},"title":"Authoring and Management of Transparent Research Integrity Assessments of Randomised Clinical Trial Publications Using LLM-Assisted Tools and Provenance Knowledge Graphs.","venue":"ISWC","pages":"511-529","year":"2026","type":"Conference and Workshop Papers","access":"closed","key":"conf/semweb/MarkovicISVWRBGBA26","doi":"10.1007/978-3-032-42026-8_24","ee":"https://doi.org/10.1007/978-3-032-42026-8_24","url":"https://dblp.org/rec/conf/semweb/MarkovicISVWRBGBA26"},
+"url":"URL#327517"
+},
+{
+"@score":"3",
+"@id":"345858",
+"info":{"authors":{"author":[{"@pid":"395/0332","text":"Jean Petit Bikim"},{"@pid":"128/4598","text":"Azanzi Jiomekong"},{"@pid":"410/8512","text":"Charles Loic Njiosseu"},{"@pid":"271/5642","text":"Gollam Rabby"},{"@pid":"05/6406","text":"Sören Auer"}]},"title":"TSOTSAGraph: A Provenance-Aware Linked Open Food Knowledge Graph.","venue":"Zenodo","publisher":"Zenodo","year":"2026","type":"Data and Artifacts","access":"open","key":"data/13/BikimJNRA26","doi":"10.5281/ZENODO.23160683","ee":"https://doi.org/10.5281/zenodo.23160683","url":"https://dblp.org/rec/data/13/BikimJNRA26"},
+"url":"URL#345858"
+},
+{
+"@score":"3",
+"@id":"345864",
+"info":{"authors":{"author":[{"@pid":"395/0332","text":"Jean Petit Bikim"},{"@pid":"128/4598","text":"Azanzi Jiomekong"},{"@pid":"410/8512","text":"Charles Loic Njiosseu"},{"@pid":"271/5642","text":"Gollam Rabby"},{"@pid":"05/6406","text":"Sören Auer"},{"@pid":"395/0332","text":"Jean Petit Yvelos Bikim Bi Nsoga"}]},"title":"TSOTSAGraph: A Provenance-Aware Linked Open Food Knowledge Graph.","year":"2026","type":"Data and Artifacts","access":"closed","key":"data/12/BikimJA26a","doi":"10.5281/ZENODO.20400373","ee":"https://doi.org/10.5281/zenodo.20400373","url":"https://dblp.org/rec/data/12/BikimJA26a"},
+"url":"URL#345864"
+},
+{
+"@score":"3",
+"@id":"404987",
+"info":{"authors":{"author":[{"@pid":"432/9456","text":"Md Shamim Ahmed"},{"@pid":"435/8439","text":"Maja Dusanic"},{"@pid":"435/8339","text":"Moritz Nikolai Kirschner"},{"@pid":"387/6855","text":"Elisabeth Nyoungui"},{"@pid":"387/7054","text":"Jana Zschüntzsch"},{"@pid":"200/7830","text":"Lukas Galke Poech"},{"@pid":"24/11044","text":"Richard Röttger"}]},"title":"The Provenance Gap in Clinical AI: Evidence-Traceable Temporal Knowledge Graphs for Rare Disease Reasoning.","venue":"CoRR","volume":"abs/2604.17114","year":"2026","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2604-17114","doi":"10.48550/ARXIV.2604.17114","ee":"https://doi.org/10.48550/arXiv.2604.17114","url":"https://dblp.org/rec/journals/corr/abs-2604-17114"},
+"url":"URL#404987"
+},
+{
+"@score":"3",
+"@id":"415786",
+"info":{"authors":{"author":[{"@pid":"199/2894","text":"Sarah Binta Alam Shoilee"},{"@pid":"11/1151","text":"Victor de Boer"},{"@pid":"v/JaccovanOssenbruggen","text":"Jacco van Ossenbruggen"},{"@pid":"132/4782","text":"Susan Legêne"}]},"title":"From Historical Tabular Image to Knowledge Graphs: A Provenance-Aware Modular Pipeline.","venue":"CoRR","volume":"abs/2605.08222","year":"2026","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2605-08222","doi":"10.48550/ARXIV.2605.08222","ee":"https://doi.org/10.48550/arXiv.2605.08222","url":"https://dblp.org/rec/journals/corr/abs-2605-08222"},
+"url":"URL#415786"
+},
+{
+"@score":"3",
+"@id":"438623",
+"info":{"authors":{"author":[{"@pid":"80/2302","text":"Fabio Vitali"},{"@pid":"249/6438","text":"Valentina Pasqual"}]},"title":"Provenance-Enhanced Statements in Knowledge Graphs.","venue":"CoRR","volume":"abs/2606.15246","year":"2026","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2606-15246","doi":"10.48550/ARXIV.2606.15246","ee":"https://doi.org/10.48550/arXiv.2606.15246","url":"https://dblp.org/rec/journals/corr/abs-2606-15246"},
+"url":"URL#438623"
+},
+{
+"@score":"3",
+"@id":"460668",
+"info":{"authors":{"author":[{"@pid":"442/5752","text":"Huynh Duc An Son Nguyen"},{"@pid":"363/1899","text":"Lukas Arzoumanidis"},{"@pid":"189/8759","text":"Youness Dehbi"}]},"title":"AuthentiCity: A Multi-Source Provenance-Aware Knowledge Graph and Benchmark for 3D City Models.","venue":"CoRR","volume":"abs/2607.25243","year":"2026","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2607-25243","doi":"10.48550/ARXIV.2607.25243","ee":"https://doi.org/10.48550/arXiv.2607.25243","url":"https://dblp.org/rec/journals/corr/abs-2607-25243"},
+"url":"URL#460668"
+},
+{
+"@score":"3",
+"@id":"466817",
+"info":{"authors":{"author":[{"@pid":"19/3756","text":"Milan Markovic"},{"@pid":"444/9216","text":"Goutham Indukuri"},{"@pid":"64/1429","text":"Somayajulu Sripada 0001"},{"@pid":"424/7781","text":"Colby J. Vorland"},{"@pid":"283/6062","text":"Jack Wilkinson"},{"@pid":"444/8058","text":"Clare Robertson"},{"@pid":"272/4071","text":"Mark Bolland"},{"@pid":"272/4041","text":"Andrew Grey"},{"@pid":"444/9736","text":"Miriam Brazzelli"},{"@pid":"272/4025","text":"Alison Avenell"}]},"title":"Authoring and Management of Transparent Research Integrity Assessments of Randomised Clinical Trial Publications Using LLM-assisted Tools and Provenance Knowledge Graphs.","venue":"CoRR","volume":"abs/2608.07202","year":"2026","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2608-07202","doi":"10.48550/ARXIV.2608.07202","ee":"https://doi.org/10.48550/arXiv.2608.07202","url":"https://dblp.org/rec/journals/corr/abs-2608-07202"},
+"url":"URL#466817"
+},
+{
+"@score":"3",
+"@id":"474323",
+"info":{"authors":{"author":{"@pid":"437/3761","text":"Grama Chethan"}},"title":"Composable Trust Infrastructure for Manufacturing Knowledge Graphs: Cross-System Provenance, Temporal Reasoning, and Decision Traceability.","venue":"CoRR","volume":"abs/2608.21418","year":"2026","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2608-21418","doi":"10.48550/ARXIV.2608.21418","ee":"https://doi.org/10.48550/arXiv.2608.21418","url":"https://dblp.org/rec/journals/corr/abs-2608-21418"},
+"url":"URL#474323"
+},
+{
+"@score":"3",
+"@id":"483948",
+"info":{"authors":{"author":[{"@pid":"292/3857","text":"Furqan Nasir"},{"@pid":"446/8217","text":"Muhammad Atif Saeed"},{"@pid":"156/8966","text":"Muhammad Ehsan"},{"@pid":"292/4271","text":"Sher Jeel Ahmad"},{"@pid":"446/8298","text":"Abdul Moiz Altaf"}]},"title":"OntoKG-EQ: A provenance-grounded, competency-question-governed knowledge graph for auditable analyst querying.","venue":"CoRR","volume":"abs/2609.08869","year":"2026","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2609-08869","doi":"10.48550/ARXIV.2609.08869","ee":"https://doi.org/10.48550/arXiv.2609.08869","url":"https://dblp.org/rec/journals/corr/abs-2609-08869"},
+"url":"URL#483948"
+},
+{
+"@score":"3",
+"@id":"694050",
+"info":{"authors":{"author":[{"@pid":"363/3411","text":"Yunxiang Qiu"},{"@pid":"260/0099","text":"Yuting Tang"},{"@pid":"370/2121","text":"Liangguo Chen"},{"@pid":"227/1613","text":"Shuyu Jiang"},{"@pid":"62/2964","text":"Ying Huang"},{"@pid":"43/1479","text":"Xingshu Chen"}]},"title":"Reinforcement learning-driven temporal knowledge graph reasoning for secure data provenance in distributed networks.","venue":"Peer Peer Netw. Appl.","volume":"18","number":"4","pages":"169","year":"2025","type":"Journal Articles","access":"closed","key":"journals/ppna/QiuTCJHC25","doi":"10.1007/S12083-025-01977-Y","ee":"https://doi.org/10.1007/s12083-025-01977-y","url":"https://dblp.org/rec/journals/ppna/QiuTCJHC25"},
+"url":"URL#694050"
+},
+{
+"@score":"3",
+"@id":"829196",
+"info":{"authors":{"author":[{"@pid":"423/9353","text":"Iordanis Sapidis"},{"@pid":"423/9177","text":"Valantis Zervos"},{"@pid":"142/8775","text":"Michalis Mountantonakis"},{"@pid":"t/YannisTzitzikas","text":"Yannis Tzitzikas"}]},"title":"Interactive and Provenance-Aware Search and QA over Documents Using LLMs, RAG and Knowledge Graph Verbalization.","venue":"TPDL","pages":"248-257","year":"2025","type":"Conference and Workshop Papers","access":"closed","key":"conf/ercimdl/SapidisZMT25","doi":"10.1007/978-3-032-06136-2_24","ee":"https://doi.org/10.1007/978-3-032-06136-2_24","url":"https://dblp.org/rec/conf/ercimdl/SapidisZMT25"},
+"url":"URL#829196"
+},
+{
+"@score":"3",
+"@id":"904215",
+"info":{"authors":{"author":[{"@pid":"232/0373","text":"Phan The Duy"},{"@pid":"441/1189","text":"Dinh Minh Thien"},{"@pid":"356/0993","text":"Truong Thi Hoang Hao"},{"@pid":"242/2812","text":"Khoa Ngo-Khanh"},{"@pid":"13/5508","text":"Van-Hau Pham"}]},"title":"APT Attack Detection with Heterogeneous Provenance Graph and Adversarial Knowledge of Tactics, Techniques, and Procedures.","venue":"ISPEC","pages":"319-335","year":"2025","type":"Conference and Workshop Papers","access":"closed","key":"conf/ispec/DuyTHNP25","doi":"10.1007/978-981-95-9284-5_18","ee":"https://doi.org/10.1007/978-981-95-9284-5_18","url":"https://dblp.org/rec/conf/ispec/DuyTHNP25"},
+"url":"URL#904215"
+},
+{
+"@score":"3",
+"@id":"1195351",
+"info":{"authors":{"author":[{"@pid":"332/1499","text":"Erik Kleinsteuber"},{"@pid":"340/7468","text":"Tarek Al Mustafa"},{"@pid":"153/1416","text":"Franziska Zander"},{"@pid":"k/BKonigRies","text":"Birgitta König-Ries"},{"@pid":"166/9112","text":"Samira Babalou"}]},"title":"Managing Provenance Data in Knowledge Graph Management Platforms.","venue":"Datenbank-Spektrum","volume":"24","number":"1","pages":"43-52","year":"2024","type":"Journal Articles","access":"open","key":"journals/dbsk/KleinsteuberMZKB24","doi":"10.1007/S13222-023-00463-0","ee":"https://doi.org/10.1007/s13222-023-00463-0","url":"https://dblp.org/rec/journals/dbsk/KleinsteuberMZKB24"},
+"url":"URL#1195351"
+},
+{
+"@score":"3",
+"@id":"1306566",
+"info":{"authors":{"author":[{"@pid":"212/6674","text":"Gabriel Amaral 0001"},{"@pid":"77/5132","text":"Odinaldo Rodrigues"},{"@pid":"p/ElenaPaslaruBontasSimperl","text":"Elena Simperl"}]},"title":"ProVe: A pipeline for automated provenance verification of knowledge graphs against textual sources.","venue":"Semantic Web","volume":"15","number":"6","pages":"2159-2192","year":"2024","type":"Journal Articles","access":"closed","key":"journals/semweb/0001RS24","doi":"10.3233/SW-233467","ee":"https://doi.org/10.3233/SW-233467","url":"https://dblp.org/rec/journals/semweb/0001RS24"},
+"url":"URL#1306566"
+},
+{
+"@score":"3",
+"@id":"1449202",
+"info":{"authors":{"author":{"@pid":"29/2264","text":"Henrik Dibowski"}},"title":"Full Traceability and Provenance for Knowledge Graphs.","venue":"FOIS","pages":"223-237","year":"2024","type":"Conference and Workshop Papers","access":"closed","key":"conf/fois/Dibowski24","doi":"10.3233/FAIA241309","ee":"https://doi.org/10.3233/FAIA241309","url":"https://dblp.org/rec/conf/fois/Dibowski24"},
+"url":"URL#1449202"
+},
+{
+"@score":"3",
+"@id":"1945581",
+"info":{"authors":{"author":[{"@pid":"39/3585","text":"Khalid Belhajjame"},{"@pid":"357/2033","text":"Mohamed-Yassine Mejri"}]},"title":"Online maintenance of evolving knowledge graphs with RDFS-based saturation and why-provenance support.","venue":"J. Web Semant.","volume":"78","pages":"100796","year":"2023","type":"Journal Articles","access":"closed","key":"journals/ws/BelhajjameM23","doi":"10.1016/J.WEBSEM.2023.100796","ee":"https://doi.org/10.1016/j.websem.2023.100796","url":"https://dblp.org/rec/journals/ws/BelhajjameM23"},
+"url":"URL#1945581"
+},
+{
+"@score":"3",
+"@id":"1969393",
+"info":{"authors":{"author":[{"@pid":"332/1499","text":"Erik Kleinsteuber"},{"@pid":"166/9112","text":"Samira Babalou"},{"@pid":"k/BKonigRies","text":"Birgitta König-Ries"}]},"title":"A Provenance Management Framework for Knowledge Graph Generation in a Web Portal.","venue":"BTW","pages":"951-963","year":"2023","type":"Conference and Workshop Papers","access":"open","key":"conf/btw/KleinsteuberBK23","doi":"10.18420/BTW2023-65","ee":"https://doi.org/10.18420/BTW2023-65","url":"https://dblp.org/rec/conf/btw/KleinsteuberBK23"},
+"url":"URL#1969393"
+},
+{
+"@score":"3",
+"@id":"2071978",
+"info":{"authors":{"author":[{"@pid":"259/6846","text":"Pei-Yu Hou"},{"@pid":"75/8496","text":"Jing Ao"},{"@pid":"279/1505","text":"Kara Schatz"},{"@pid":"362/5084","text":"Alexey V. Gulyuk"},{"@pid":"87/2728","text":"Yaroslava G. Yingling"},{"@pid":"01/3589","text":"Rada Chirkova"}]},"title":"Provenance-Aware Data Integration and Summarization Querying for Knowledge Graphs.","venue":"iiWAS","pages":"293-308","year":"2023","type":"Conference and Workshop Papers","access":"closed","key":"conf/iiwas/HouASGYC23","doi":"10.1007/978-3-031-48316-5_29","ee":"https://doi.org/10.1007/978-3-031-48316-5_29","url":"https://dblp.org/rec/conf/iiwas/HouASGYC23"},
+"url":"URL#2071978"
+},
+{
+"@score":"3",
+"@id":"2728900",
+"info":{"authors":{"author":[{"@pid":"212/6674","text":"Gabriel Amaral 0001"},{"@pid":"77/5132","text":"Odinaldo Rodrigues"},{"@pid":"p/ElenaPaslaruBontasSimperl","text":"Elena Simperl"}]},"title":"ProVe: A Pipeline for Automated Provenance Verification of Knowledge Graphs against Textual Sources.","venue":"CoRR","volume":"abs/2210.14846","year":"2022","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2210-14846","doi":"10.48550/ARXIV.2210.14846","ee":"https://doi.org/10.48550/arXiv.2210.14846","url":"https://dblp.org/rec/journals/corr/abs-2210-14846"},
+"url":"URL#2728900"
+},
+{
+"@score":"3",
+"@id":"2971769",
+"info":{"authors":{"author":[{"@pid":"311/0456","text":"Shaswata Mitra"},{"@pid":"138/6098","text":"Aritran Piplai"},{"@pid":"132/8954","text":"Sudip Mittal"},{"@pid":"j/AnupamJoshi","text":"Anupam Joshi"}]},"title":"Combating Fake Cyber Threat Intelligence using Provenance in Cybersecurity Knowledge Graphs.","venue":"IEEE BigData","pages":"3316-3323","year":"2021","type":"Conference and Workshop Papers","access":"closed","key":"conf/bigdataconf/MitraPMJ21","doi":"10.1109/BIGDATA52589.2021.9671867","ee":"https://doi.org/10.1109/BigData52589.2021.9671867","url":"https://dblp.org/rec/conf/bigdataconf/MitraPMJ21"},
+"url":"URL#2971769"
+},
+{
+"@score":"3",
+"@id":"2982351",
+"info":{"authors":{"author":[{"@pid":"207/9943","text":"Garima Gaur"},{"@pid":"224/5953","text":"Abhishek Dang"},{"@pid":"48/2626-1","text":"Arnab Bhattacharya 0001"},{"@pid":"b/SrikantaJBedathur","text":"Srikanta Bedathur"}]},"title":"Computing and Maintaining Provenance of Query Result Probabilities in Uncertain Knowledge Graphs.","venue":"CIKM","pages":"545-554","year":"2021","type":"Conference and Workshop Papers","access":"closed","key":"conf/cikm/GaurD0B21","doi":"10.1145/3459637.3482330","ee":"https://doi.org/10.1145/3459637.3482330","url":"https://dblp.org/rec/conf/cikm/GaurD0B21"},
+"url":"URL#2982351"
+},
+{
+"@score":"3",
+"@id":"3183454",
+"info":{"authors":{"author":[{"@pid":"207/9943","text":"Garima Gaur"},{"@pid":"224/5953","text":"Abhishek Dang"},{"@pid":"48/2626-1","text":"Arnab Bhattacharya 0001"},{"@pid":"b/SrikantaJBedathur","text":"Srikanta Bedathur"}]},"title":"Computing and Maintaining Provenance of Query Result Probabilities in Uncertain Knowledge Graphs.","venue":"CoRR","volume":"abs/2108.07758","year":"2021","type":"Informal and Other Publications","access":"open","key":"journals/corr/abs-2108-07758","doi":"10.48550/ARXIV.2108.07758","ee":"https://doi.org/10.48550/arXiv.2108.07758","url":"https://dblp.org/rec/journals/corr/abs-2108-07758"},
+"url":"URL#3183454"
+}
+]
+}
+}
+}

@@ -1,0 +1,311 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Brand tokens as Tailwind names: bg-canvas, text-ink, border-line, text-muted, bg-coral ... */
+@theme inline {
+  --color-coral: var(--ky-coral);
+  --color-ink: var(--ky-ink);
+  --color-canvas: var(--ky-bg);
+  --color-card: var(--ky-card);
+  --color-muted: var(--ky-grey);
+  --color-faint: var(--ky-grey-light);
+  --color-line: var(--ky-border);
+  --color-paper: var(--ky-bg);
+  --font-heading: var(--ky-font-heading);
+  --font-body: var(--ky-font-body);
+  --font-letter: var(--ky-font-letter);
+  --font-wordmark: var(--ky-font-wordmark);
+}
+
+@layer base {
+  /* A page that stands alone, like the board's sign-in, poster and next-arrows pages: no top bar
+     and no footer, from the first paint on and also for the keyboard and screen readers. */
+  body:has([data-bare-page]) > header,
+  body:has([data-bare-page]) > footer {
+    display: none;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    caret-color: var(--ky-coral);
+    scrollbar-color: var(--ky-border-strong) transparent;
+  }
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+    font-feature-settings: "kern", "calt";
+    transition: background-color 200ms ease;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ky-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--ky-coral) 24%, transparent);
+  }
+}
+
+@layer components {
+  /* Big type: the serif in ink. Page titles, goals and the numbers people read from the back of the room. */
+  .ky-display {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+  }
+
+  /* Text Kyudo drafts for people: set like a notebook, not like an interface. */
+  .ky-letter {
+    font-family: var(--font-letter);
+    font-optical-sizing: auto;
+    line-height: 1.55;
+  }
+
+  /* A quiet serif-italic line: the state of a run, a margin heading, an agent's question. */
+  .ky-aside {
+    font-family: var(--font-letter);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Working right now: a small coral dot that breathes (the only moving coral). */
+  .ky-pulse {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 999px;
+    background: var(--ky-coral);
+    animation: ky-pulse 1.4s ease-in-out infinite;
+  }
+
+  /* The step a run is in: its coral ring breathes like the pulse. */
+  .ky-step-live {
+    animation: ky-pulse 1.4s ease-in-out infinite;
+  }
+
+  /* Footnote numbers: white on ink, 18 px high. */
+  .ky-badge {
+    display: inline-flex;
+    height: 18px;
+    flex: none;
+    align-items: center;
+    border-radius: var(--ky-radius-xs);
+    background: var(--ky-ink);
+    padding: 0 6px;
+    font: 600 12px/1.5 var(--font-body);
+    color: var(--ky-on-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ruled lines of the notebook: each line sits on its rule. */
+  .ky-ruled > * {
+    border-bottom: 1px solid var(--ky-border);
+  }
+
+  /* Text links: an underline that draws in on hover. */
+  .link-draw {
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.6rem) / 0 1px no-repeat;
+    transition: background-size 220ms var(--ky-ease-out);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Anything pressable answers the press at once. */
+  .press {
+    transition:
+      transform 160ms var(--ky-ease-out),
+      opacity 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Main navigation: the current page is marked by a small ring before its name. */
+  .nav-link {
+    transition: color 160ms ease;
+  }
+}
+
+/* The Kyudo robot (components/brand/KyudoBot): blink, look and bob. */
+@layer components {
+  .ky-bot-eyes,
+  .ky-bot-gaze,
+  .ky-bot-body {
+    transform-box: view-box;
+    transform-origin: 265px 256px;
+  }
+  .ky-bot-eyes {
+    animation: ky-blink 5.2s var(--ky-ease-out) infinite;
+  }
+  .ky-bot[data-mood="thinking"] .ky-bot-gaze {
+    animation: ky-look 2.6s var(--ky-ease-out) infinite;
+  }
+  .ky-bot[data-mood="working"] .ky-bot-body {
+    transform-origin: 230px 560px;
+    animation: ky-bob 1.3s ease-in-out infinite;
+  }
+  .ky-bot[data-mood="done"] .ky-bot-eyes {
+    animation: none;
+    transform: scaleY(0.55);
+  }
+}
+
+/* Live moments in the run's trace and stage. */
+@layer components {
+  /* A mark written once, the way a brush writes it. */
+  .ky-write {
+    animation: ky-write 420ms var(--ky-ease-out) both;
+  }
+  /* Busy: an arc turns round the middle of its 20 × 20 drawing (run/ProgressIcon). */
+  .ky-spin {
+    transform-box: view-box;
+    transform-origin: 10px 10px;
+    animation: ky-spin 0.9s linear infinite;
+  }
+  /* Three dots after a line that is still being worked on. */
+  .ky-dots > span {
+    animation: ky-dot 1.2s ease-in-out infinite;
+  }
+  .ky-dots > span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .ky-dots > span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  /* Something just finished: its mark settles in with a small bounce. */
+  .ky-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ky-pop 380ms var(--ky-ease-spring) both;
+  }
+  /* Something on its way: breathes softly until it arrives. */
+  .ky-breathe {
+    animation: ky-breathe 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes ky-pulse {
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ky-coral) 28%, transparent);
+  }
+}
+@keyframes ky-pop {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes ky-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ky-dot {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes ky-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* The Evidence Checker's line: drawn once from left to right through the words. */
+@keyframes ky-strike {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ky-write {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ky-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes ky-look {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  42% {
+    transform: translateX(-26px);
+  }
+  58%,
+  80% {
+    transform: translateX(26px);
+  }
+}
+@keyframes ky-bob {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-16px) scaleY(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

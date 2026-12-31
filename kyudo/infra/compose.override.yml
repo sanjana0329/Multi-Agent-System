@@ -1,0 +1,25 @@
+# Local development on top of docker-compose.yml: hot reload and host ports on unusual
+# numbers so they do not clash with other projects (change them in kyudo/.env).
+services:
+  postgres:
+    ports: ["127.0.0.1:${KYUDO_PG_PORT:-55432}:5432"]
+  redis:
+    ports: ["127.0.0.1:${KYUDO_REDIS_PORT:-56379}:6379"]
+  fuseki:
+    ports: ["127.0.0.1:${KYUDO_FUSEKI_PORT:-53030}:3030"]
+  api:
+    command: ["uvicorn", "kyudo_api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/srv/kyudo/apps/api/kyudo_api"]
+    volumes: ["../apps/api/kyudo_api:/srv/kyudo/apps/api/kyudo_api:ro"]
+  worker:
+    volumes: ["../apps/api/kyudo_api:/srv/kyudo/apps/api/kyudo_api:ro"]
+    # Approved e-mails go to Mailpit unless SMTP_HOST is set in .env (then set SMTP_PORT too).
+    environment:
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURITY: ${SMTP_SECURITY:-none}
+      MAIL_FROM: ${MAIL_FROM:-kyudo@example.org}
+      MAIL_DEMO_INBOX: ${MAIL_DEMO_INBOX:-team-inbox@example.org}
+  # Local test mail server: every e-mail Kyudo sends shows up at http://localhost:58025
+  mailpit:
+    image: axllent/mailpit:v1.28
+    ports: ["127.0.0.1:${KYUDO_MAILPIT_PORT:-58025}:8025"]

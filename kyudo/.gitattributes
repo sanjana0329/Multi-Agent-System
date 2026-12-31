@@ -1,0 +1,8 @@
+# Same line endings on macOS, Linux and Windows (Prettier and ruff expect LF).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+# iCalendar files must keep CRLF line endings (RFC 5545): store them byte for byte.
+*.ics -text

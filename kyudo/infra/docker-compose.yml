@@ -1,0 +1,120 @@
+# Kyudo stack. Run from kyudo/ with the Makefile (it passes --env-file .env).
+# Base file = what runs on the server; compose.override.yml adds hot reload and host ports.
+name: ${KYUDO_PROJECT:-kyudo}
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-kyudo}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in kyudo/.env}@postgres:5432/${POSTGRES_DB:-kyudo}
+  REDIS_URL: redis://redis:6379/0
+  FUSEKI_URL: http://fuseki:3030
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kyudo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in kyudo/.env}
+      POSTGRES_DB: ${POSTGRES_DB:-kyudo}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  fuseki:
+    build: ./fuseki
+    restart: unless-stopped
+    environment:
+      ADMIN_PASSWORD: ${FUSEKI_ADMIN_PASSWORD:?set FUSEKI_ADMIN_PASSWORD in kyudo/.env}
+      FUSEKI_HEAP: ${FUSEKI_HEAP:-1g}
+    volumes:
+      - fusekidata:/fuseki-base/databases
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/3030 && printf 'GET /$$/ping HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  migrate:
+    build: &api-build
+      context: ..
+      dockerfile: apps/api/Dockerfile
+      args:
+        KYUDO_COMMIT: ${KYUDO_COMMIT:-local}
+    env_file: "${KYUDO_ENV_FILE:-../.env}"
+    environment: *app-env
+    command: ["sh", "-c", "alembic upgrade head && python -m kyudo_api.db.checkpoint && python -m kyudo_api.db.seed"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    build: *api-build
+    restart: unless-stopped
+    env_file: "${KYUDO_ENV_FILE:-../.env}"
+    environment: *app-env
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      fuseki: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  worker:
+    build: *api-build
+    restart: unless-stopped
+    env_file: "${KYUDO_ENV_FILE:-../.env}"
+    environment: *app-env
+    command: ["arq", "kyudo_api.worker.WorkerSettings"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      fuseki: {condition: service_healthy}
+
+  web:
+    build:
+      context: ../apps/web
+      args:
+        NEXT_PUBLIC_DEMO_MOCKS: ${NEXT_PUBLIC_DEMO_MOCKS:-0}
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/goal').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  # Local entry point (http://localhost:8080). On the server a shared edge Caddy
+  # serves both prod and staging, so this one only runs with --profile local.
+  caddy:
+    image: caddy:2-alpine
+    profiles: [local]
+    restart: unless-stopped
+    ports: ["${KYUDO_HTTP_PORT:-8080}:80"]
+    volumes: [./caddy/Caddyfile.local:/etc/caddy/Caddyfile:ro]
+    depends_on:
+      web: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  redisdata:
+  fusekidata:

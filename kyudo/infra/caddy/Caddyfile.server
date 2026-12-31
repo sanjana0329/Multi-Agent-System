@@ -1,0 +1,42 @@
+# Edge Caddy on the server: HTTPS (Let's Encrypt) for prod and staging on one machine.
+# Installed as /etc/caddy/Caddyfile by infra/scripts/bootstrap-server.sh.
+# Values come from /etc/caddy/kyudo.env (root:caddy, 640): KYUDO_DOMAIN, STAGING_USER,
+# STAGING_PASSWORD_HASH (bcrypt from `caddy hash-password`). No access logs: they would hold IPs.
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# {args[0]} = web port, {args[1]} = API port of the stack on 127.0.0.1.
+(kyudo_stack) {
+	encode zstd gzip
+	import security_headers
+	@run_events path_regexp ^/api/runs/[^/]+/events$
+	route {
+		reverse_proxy @run_events 127.0.0.1:{args[1]} {
+			flush_interval -1
+		}
+		reverse_proxy /api/* 127.0.0.1:{args[1]}
+		reverse_proxy 127.0.0.1:{args[0]}
+	}
+}
+
+# Production (from main): the live demo.
+{$KYUDO_DOMAIN} {
+	import kyudo_stack 3000 8000
+}
+
+# Staging (from dev): password-protected, never indexed. /api/health stays open for CI checks.
+staging.{$KYUDO_DOMAIN} {
+	header X-Robots-Tag "noindex, nofollow"
+	@protected not path /api/health
+	basic_auth @protected {
+		{$STAGING_USER} {$STAGING_PASSWORD_HASH}
+	}
+	import kyudo_stack 3100 8100
+}

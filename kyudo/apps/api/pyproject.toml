@@ -1,0 +1,82 @@
+[project]
+name = "kyudo-api"
+version = "0.1.0"
+description = "Kyudo API: multi-agent research assistant with sourced findings"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiosmtplib==5.1.3",
+    "alembic==1.20.1",
+    "argon2-cffi==25.1.0",
+    "arq==0.28.0",
+    "asyncpg==0.32.0",
+    "cryptography==51.0.1",
+    "email-validator==2.4.0",
+    "fastapi==0.165.2",
+    "feedparser==6.0.14",
+    "httpx==0.29.0",
+    "icalendar==7.3.2",
+    "itsdangerous==2.2.0",
+    "langchain-openai==1.8.8",
+    "langgraph==1.2.25",
+    "langgraph-checkpoint-postgres==3.2.1",
+    "openai==3.66.0",
+    "pgvector==0.5.1",
+    "psycopg[binary,pool]==3.3.9",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pyshacl==0.40.2",
+    "python-gitlab==9.0.1",
+    "pyyaml==6.0.4",
+    "rdflib==7.6.0",
+    "recurring-ical-events==3.8.2",
+    "redis==5.3.1",
+    "sparqlwrapper==2.0.0",
+    "sqlalchemy[asyncio]==2.1.10",
+    "tzdata==2026.6",
+    "uvicorn[standard]==0.56.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kyudo_api"]
+
+[dependency-groups]
+dev = [
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.6",
+    "types-pyyaml==6.0.12.20261206",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF", "DTZ", "ASYNC", "S"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+"kyudo_api/db/migrations/**" = ["N999"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["kyudo_api/db/migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["feedparser.*", "recurring_ical_events.*", "SPARQLWrapper.*", "pyshacl.*", "arq.*", "pgvector.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: needs running Postgres/Fuseki/Redis (skipped unless KYUDO_INTEGRATION=1)"]

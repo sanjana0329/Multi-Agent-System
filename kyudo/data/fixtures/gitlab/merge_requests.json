@@ -1,0 +1,311 @@
+[
+  {
+    "id": 80023,
+    "iid": 23,
+    "project_id": 4711,
+    "title": "Draft: Stream run events over SSE",
+    "description": "Replaces polling with server-sent events. Still missing: reconnect (see #14).",
+    "state": "opened",
+    "created_at": "2026-12-09T14:10:00.000Z",
+    "updated_at": "2026-12-13T18:02:11.000Z",
+    "merged_by": null,
+    "merge_user": null,
+    "merged_at": null,
+    "closed_by": null,
+    "closed_at": null,
+    "target_branch": "dev",
+    "source_branch": "feature/sse-events",
+    "user_notes_count": 1,
+    "upvotes": 0,
+    "downvotes": 0,
+    "author": {
+      "id": 102,
+      "username": "jbecker",
+      "name": "Jonas Becker",
+      "state": "active",
+      "locked": false,
+      "avatar_url": null,
+      "web_url": "https://gitlab.example.org/jbecker"
+    },
+    "assignees": [
+      {
+        "id": 102,
+        "username": "jbecker",
+        "name": "Jonas Becker",
+        "state": "active",
+        "locked": false,
+        "avatar_url": null,
+        "web_url": "https://gitlab.example.org/jbecker"
+      }
+    ],
+    "assignee": {
+      "id": 102,
+      "username": "jbecker",
+      "name": "Jonas Becker",
+      "state": "active",
+      "locked": false,
+      "avatar_url": null,
+      "web_url": "https://gitlab.example.org/jbecker"
+    },
+    "reviewers": [],
+    "source_project_id": 4711,
+    "target_project_id": 4711,
+    "labels": [
+      "backend"
+    ],
+    "draft": true,
+    "work_in_progress": true,
+    "milestone": null,
+    "merge_when_pipeline_succeeds": false,
+    "merge_status": "can_be_merged",
+    "detailed_merge_status": "draft_status",
+    "merge_after": null,
+    "sha": "23a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+    "merge_commit_sha": null,
+    "squash_commit_sha": null,
+    "discussion_locked": null,
+    "should_remove_source_branch": null,
+    "force_remove_source_branch": true,
+    "prepared_at": "2026-12-09T14:10:00.000Z",
+    "reference": "!23",
+    "references": {
+      "short": "!23",
+      "relative": "!23",
+      "full": "vsr-demo/kyudo-demo!23"
+    },
+    "web_url": "https://gitlab.example.org/vsr-demo/kyudo-demo/-/merge_requests/23",
+    "time_stats": {
+      "time_estimate": 0,
+      "total_time_spent": 0,
+      "human_time_estimate": null,
+      "human_total_time_spent": null
+    },
+    "squash": false,
+    "squash_on_merge": false,
+    "task_completion_status": {
+      "count": 0,
+      "completed_count": 0
+    },
+    "has_conflicts": false,
+    "blocking_discussions_resolved": true,
+    "approvals_before_merge": null
+  },
+  {
+    "id": 80024,
+    "iid": 24,
+    "project_id": 4711,
+    "title": "Add provenance badge component",
+    "description": "Closes #17. Badge with icon and text for all four verification states.",
+    "state": "opened",
+    "created_at": "2026-12-10T16:48:25.000Z",
+    "updated_at": "2026-12-10T16:48:25.000Z",
+    "merged_by": null,
+    "merge_user": null,
+    "merged_at": null,
+    "closed_by": null,
+    "closed_at": null,
+    "target_branch": "dev",
+    "source_branch": "feature/provenance-badge",
+    "user_notes_count": 0,
+    "upvotes": 0,
+    "downvotes": 0,
+    "author": {
+      "id": 104,
+      "username": "lschmidt",
+      "name": "Lena Schmidt",
+      "state": "active",
+      "locked": false,
+      "avatar_url": null,
+      "web_url": "https://gitlab.example.org/lschmidt"
+    },
+    "assignees": [
+      {
+        "id": 104,
+        "username": "lschmidt",
+        "name": "Lena Schmidt",
+        "state": "active",
+        "locked": false,
+        "avatar_url": null,
+        "web_url": "https://gitlab.example.org/lschmidt"
+      }
+    ],
+    "assignee": {
+      "id": 104,
+      "username": "lschmidt",
+      "name": "Lena Schmidt",
+      "state": "active",
+      "locked": false,
+      "avatar_url": null,
+      "web_url": "https://gitlab.example.org/lschmidt"
+    },
+    "reviewers": [
+      {
+        "id": 102,
+        "username": "jbecker",
+        "name": "Jonas Becker",
+        "state": "active",
+        "locked": false,
+        "avatar_url": null,
+        "web_url": "https://gitlab.example.org/jbecker"
+      }
+    ],
+    "source_project_id": 4711,
+    "target_project_id": 4711,
+    "labels": [
+      "frontend"
+    ],
+    "draft": false,
+    "work_in_progress": false,
+    "milestone": null,
+    "merge_when_pipeline_succeeds": false,
+    "merge_status": "can_be_merged",
+    "detailed_merge_status": "mergeable",
+    "merge_after": null,
+    "sha": "24a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+    "merge_commit_sha": null,
+    "squash_commit_sha": null,
+    "discussion_locked": null,
+    "should_remove_source_branch": null,
+    "force_remove_source_branch": true,
+    "prepared_at": "2026-12-10T16:48:25.000Z",
+    "reference": "!24",
+    "references": {
+      "short": "!24",
+      "relative": "!24",
+      "full": "vsr-demo/kyudo-demo!24"
+    },
+    "web_url": "https://gitlab.example.org/vsr-demo/kyudo-demo/-/merge_requests/24",
+    "time_stats": {
+      "time_estimate": 0,
+      "total_time_spent": 0,
+      "human_time_estimate": null,
+      "human_total_time_spent": null
+    },
+    "squash": false,
+    "squash_on_merge": false,
+    "task_completion_status": {
+      "count": 0,
+      "completed_count": 0
+    },
+    "has_conflicts": false,
+    "blocking_discussions_resolved": true,
+    "approvals_before_merge": null
+  },
+  {
+    "id": 80020,
+    "iid": 20,
+    "project_id": 4711,
+    "title": "Add Fuseki to docker compose",
+    "description": "Fuseki with a TDB2 volume and health check.",
+    "state": "merged",
+    "created_at": "2026-11-20T09:00:00.000Z",
+    "updated_at": "2026-11-26T14:20:00.000Z",
+    "merged_by": {
+      "id": 102,
+      "username": "jbecker",
+      "name": "Jonas Becker",
+      "state": "active",
+      "locked": false,
+      "avatar_url": null,
+      "web_url": "https://gitlab.example.org/jbecker"
+    },
+    "merge_user": {
+      "id": 102,
+      "username": "jbecker",
+      "name": "Jonas Becker",
+      "state": "active",
+      "locked": false,
+      "avatar_url": null,
+      "web_url": "https://gitlab.example.org/jbecker"
+    },
+    "merged_at": "2026-11-26T14:20:00.000Z",
+    "closed_by": null,
+    "closed_at": null,
+    "target_branch": "dev",
+    "source_branch": "feature/fuseki",
+    "user_notes_count": 2,
+    "upvotes": 0,
+    "downvotes": 0,
+    "author": {
+      "id": 102,
+      "username": "jbecker",
+      "name": "Jonas Becker",
+      "state": "active",
+      "locked": false,
+      "avatar_url": null,
+      "web_url": "https://gitlab.example.org/jbecker"
+    },
+    "assignees": [
+      {
+        "id": 102,
+        "username": "jbecker",
+        "name": "Jonas Becker",
+        "state": "active",
+        "locked": false,
+        "avatar_url": null,
+        "web_url": "https://gitlab.example.org/jbecker"
+      }
+    ],
+    "assignee": {
+      "id": 102,
+      "username": "jbecker",
+      "name": "Jonas Becker",
+      "state": "active",
+      "locked": false,
+      "avatar_url": null,
+      "web_url": "https://gitlab.example.org/jbecker"
+    },
+    "reviewers": [
+      {
+        "id": 101,
+        "username": "cweber",
+        "name": "Clara Weber",
+        "state": "active",
+        "locked": false,
+        "avatar_url": null,
+        "web_url": "https://gitlab.example.org/cweber"
+      }
+    ],
+    "source_project_id": 4711,
+    "target_project_id": 4711,
+    "labels": [
+      "infra"
+    ],
+    "draft": false,
+    "work_in_progress": false,
+    "milestone": null,
+    "merge_when_pipeline_succeeds": false,
+    "merge_status": "can_be_merged",
+    "detailed_merge_status": "not_open",
+    "merge_after": null,
+    "sha": "20a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+    "merge_commit_sha": null,
+    "squash_commit_sha": null,
+    "discussion_locked": null,
+    "should_remove_source_branch": null,
+    "force_remove_source_branch": true,
+    "prepared_at": "2026-11-20T09:00:00.000Z",
+    "reference": "!20",
+    "references": {
+      "short": "!20",
+      "relative": "!20",
+      "full": "vsr-demo/kyudo-demo!20"
+    },
+    "web_url": "https://gitlab.example.org/vsr-demo/kyudo-demo/-/merge_requests/20",
+    "time_stats": {
+      "time_estimate": 0,
+      "total_time_spent": 0,
+      "human_time_estimate": null,
+      "human_total_time_spent": null
+    },
+    "squash": false,
+    "squash_on_merge": false,
+    "task_completion_status": {
+      "count": 0,
+      "completed_count": 0
+    },
+    "has_conflicts": false,
+    "blocking_discussions_resolved": true,
+    "approvals_before_merge": null
+  }
+]
