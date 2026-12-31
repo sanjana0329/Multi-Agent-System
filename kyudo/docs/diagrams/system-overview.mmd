@@ -1,0 +1,35 @@
+%%{init: {"theme": "base", "flowchart": {"wrappingWidth": 400, "padding": 14}, "themeVariables": {"fontFamily": "arial, sans-serif", "fontSize": "14px", "lineColor": "#555", "edgeLabelBackground": "#ececec"}}}%%
+flowchart TB
+    ui["<b>Browser UI</b><br/>Next.js · live agent stage · inbox<br/>Why? panel · approve / edit / reject"]
+    api["<b>FastAPI</b><br/>POST /api/runs · GET /events (SSE)<br/>POST /decisions · GET /provenance"]
+    redis[("<b>Redis</b><br/>job queue · live events<br/>LLM rate limits")]
+    worker["<b>LangGraph worker</b><br/>Coordinator + specialised agents<br/>Send fan-out · join · interrupt()"]
+    pg[("<b>PostgreSQL</b><br/>runs · drafts · approvals<br/>paused runs survive restarts")]
+    llm["<b>LLM router</b><br/>SAIA · VSR · Ollama<br/>names masked before sending"]
+    kg[("<b>Knowledge graph</b><br/>Apache Jena Fuseki<br/>RDF · PROV-O · SHACL")]
+    conn["<b>Connectors</b><br/>read-only clients"]
+    ext["<b>External sources</b><br/>GitLab · arXiv · DBLP<br/>calendars · minutes · theses"]
+    out["<b>Only after approval</b><br/>e-mail via SMTP · GitLab issue<br/>audit log"]
+
+    ui <-->|"HTTPS via Caddy + live SSE"| api
+    api <-->|"jobs + events via Redis"| worker
+    worker <-->|"queue · pub/sub"| redis
+    worker -->|"checkpoint · draft"| pg
+    worker -->|"structured output"| llm
+    worker -->|"findings + sources"| kg
+    worker -->|"tool calls"| conn
+    conn -->|"REST · feeds"| ext
+    worker -.->|"send node"| out
+
+    classDef core fill:#F05A4F,stroke:#C9443A,color:#fff,stroke-width:1.5px
+    classDef box fill:#fff,stroke:#666,color:#222
+    classDef api fill:#ECEBFF,stroke:#8B80E8,color:#222
+    classDef store fill:#FBF6F0,stroke:#666,color:#222
+    classDef tool fill:#FFE9E6,stroke:#F08C84,color:#222
+    classDef ext fill:#F2F2F2,stroke:#999,color:#222
+    class worker core
+    class ui box
+    class api api
+    class redis,pg,kg store
+    class llm,conn,out tool
+    class ext ext

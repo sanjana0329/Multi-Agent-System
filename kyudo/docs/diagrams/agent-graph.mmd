@@ -1,0 +1,48 @@
+%%{init: {"theme": "base", "flowchart": {"wrappingWidth": 400, "padding": 14}, "themeVariables": {"fontFamily": "arial, sans-serif", "fontSize": "14px", "lineColor": "#555", "edgeLabelBackground": "#ececec"}}}%%
+flowchart TD
+    start([START])
+    coord["<b>Coordinator</b><br/>goal → Plan (one LLM call)<br/>sends one job per agent"]
+    research["<b>Research</b><br/>arXiv + DBLP<br/>new papers on the topic"]
+    project["<b>Project</b><br/>open GitLab issues<br/>and merge requests"]
+    teaching["<b>Teaching</b><br/>course deadlines"]
+    student["<b>Student</b><br/>thesis milestones"]
+    facts[("<b>Findings</b><br/>each with source,<br/>agent and confidence")]
+    meeting["<b>Meeting</b><br/>last minutes → agenda"]
+    comm["<b>Communication</b><br/>reminder e-mails"]
+    issues["<b>Issues</b><br/>GitLab issue drafts"]
+    evidence{"<b>Evidence Checker</b><br/>does every line cite<br/>a sourced finding?"}
+    removed["<b>Removed</b><br/>shown struck through<br/>with the reason"]
+    approval[/"<b>Approval</b><br/>interrupt() · run paused<br/>approve · edit · reject"/]
+    send["<b>Send</b><br/>only approved items<br/>never twice on retry"]
+    finish([END])
+
+    start --> coord
+    coord -->|Send| research
+    coord -->|Send| project
+    coord -->|Send| teaching
+    coord -->|Send| student
+    research --> facts
+    project --> facts
+    teaching --> facts
+    student --> facts
+    facts --> meeting --> comm --> issues --> evidence
+    evidence -->|"no source"| removed
+    evidence -->|"verified draft"| approval
+    approval -->|"Command(resume=decisions)"| send --> finish
+
+    classDef term fill:#ECEBFF,stroke:#8B80E8,color:#222
+    classDef lead fill:#F05A4F,stroke:#C9443A,color:#fff
+    classDef agent fill:#FFE9E6,stroke:#F08C84,color:#222
+    classDef write fill:#ECEBFF,stroke:#8B80E8,color:#222
+    classDef store fill:#FBF6F0,stroke:#666,color:#222
+    classDef check fill:#E6F6EE,stroke:#3DAA78,color:#222
+    classDef gone fill:#FFF4F2,stroke:#E0786E,color:#B3362C,stroke-dasharray:4 3
+    classDef human fill:#111,stroke:#111,color:#fff
+    class start,finish term
+    class coord lead
+    class research,project,teaching,student agent
+    class meeting,comm,issues,send write
+    class facts store
+    class evidence check
+    class removed gone
+    class approval human

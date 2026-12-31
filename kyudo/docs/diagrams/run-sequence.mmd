@@ -1,0 +1,33 @@
+%%{init: {"theme": "base", "flowchart": {"wrappingWidth": 400, "padding": 14}, "themeVariables": {"fontFamily": "arial, sans-serif", "fontSize": "14px", "actorBkg": "#ECEBFF", "actorBorder": "#8B80E8", "actorLineColor": "#8B80E8", "signalColor": "#333", "signalTextColor": "#222", "sequenceNumberColor": "#fff", "noteBkgColor": "#FFE9E6", "noteBorderColor": "#F08C84", "labelBoxBkgColor": "#FFE9E6", "labelBoxBorderColor": "#F08C84", "loopTextColor": "#222", "activationBkgColor": "#FFE9E6"}}}%%
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant W as Web app
+    participant A as FastAPI
+    participant R as Redis
+    participant G as LangGraph worker
+    participant L as LLM router
+    participant K as Knowledge graph
+    participant P as PostgreSQL
+
+    U->>W: Write a goal
+    W->>A: POST /api/runs
+    A->>P: Save run (queued)
+    A->>R: Enqueue job
+    A-->>W: run_id + live SSE stream
+    R->>G: Start run
+    G->>L: Coordinator: goal → Plan
+    par Send fan-out
+        G->>G: Research · Project · Teaching · Student
+    end
+    G->>L: Meeting + Communication: draft agenda and e-mails
+    G->>G: Evidence Checker drops unsourced lines
+    G->>K: Store findings with PROV-O sources
+    G->>P: Save draft · interrupt() checkpoint
+    G-->>R: Progress events
+    R-->>W: awaiting_approval + draft
+    U->>W: Approve / edit / reject
+    W->>A: POST /api/runs/:id/decisions
+    A->>G: Command(resume = decisions)
+    G->>G: Send approved e-mails and issues
+    G-->>W: Run done

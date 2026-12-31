@@ -1,0 +1,27 @@
+%%{init: {"theme": "base", "flowchart": {"wrappingWidth": 400, "padding": 14}, "themeVariables": {"fontFamily": "arial, sans-serif", "fontSize": "14px", "lineColor": "#555", "edgeLabelBackground": "#ececec"}}}%%
+flowchart LR
+    agenda["<b>ky:AgendaItem</b><br/>Open GitLab work<br/>for Thursday"]
+    fact["<b>ky:Issue</b> · prov:Entity<br/>#14 Fix SSE reconnect<br/>ky:confidence 0.95<br/>ky:verification verified"]
+    source["<b>Source</b><br/>gitlab.example.org/…/issues/14"]
+    time["2026-12-10T09:14:00Z"]
+    due["2026-12-18"]
+    agent["<b>Project agent</b><br/>urn:kyudo:agent:project"]
+    person["<b>Person P2</b><br/>pseudonymised group member"]
+    run[("<b>Named graph</b><br/>urn:kyudo:run:&lt;run_id&gt;")]
+
+    agenda -->|prov:wasDerivedFrom| fact
+    fact -->|prov:wasDerivedFrom| source
+    fact -->|prov:generatedAtTime| time
+    fact -->|ky:dueDate| due
+    fact -->|prov:wasAttributedTo| agent
+    fact -->|ky:about| person
+    run -.->|contains| fact
+
+    classDef main fill:#F05A4F,stroke:#C9443A,color:#fff
+    classDef node fill:#ECEBFF,stroke:#8B80E8,color:#222
+    classDef val fill:#fff,stroke:#999,color:#222
+    classDef store fill:#FBF6F0,stroke:#666,color:#222
+    class fact main
+    class agenda,source,agent,person node
+    class time,due val
+    class run store

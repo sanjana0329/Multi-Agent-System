@@ -1,0 +1,63 @@
+%%{init: {"theme": "base", "flowchart": {"wrappingWidth": 400, "padding": 14}, "themeVariables": {"fontFamily": "arial, sans-serif", "fontSize": "14px", "primaryColor": "#ECEBFF", "primaryBorderColor": "#8B80E8", "primaryTextColor": "#222", "lineColor": "#555", "tertiaryColor": "#fff"}}}%%
+erDiagram
+    USERS ||--o{ MEMBERSHIPS : has
+    GROUPS ||--o{ MEMBERSHIPS : has
+    GROUPS ||--o{ CONNECTIONS : owns
+    GROUPS ||--o{ RUNS : owns
+    USERS ||--o{ RUNS : starts
+    RUNS ||--o{ RUN_EVENTS : logs
+    RUNS ||--o| DRAFTS : produces
+    RUNS ||--o{ APPROVALS : gets
+    USERS ||--o{ APPROVALS : decides
+
+    USERS {
+        uuid id PK
+        string email UK
+        string display_name
+        string password_hash
+        bool is_admin
+    }
+    GROUPS {
+        uuid id PK
+        string slug UK
+        string name
+    }
+    MEMBERSHIPS {
+        uuid user_id PK,FK
+        uuid group_id PK,FK
+        string role "owner | member"
+    }
+    CONNECTIONS {
+        uuid id PK
+        uuid group_id FK
+        string kind "gitlab | calendar | arxiv | dblp | files"
+        bytes token_encrypted
+    }
+    RUNS {
+        string id PK
+        uuid group_id FK
+        uuid created_by FK
+        text goal
+        string status "queued | running | awaiting_approval | done | failed"
+        json plan
+    }
+    RUN_EVENTS {
+        bigint id PK
+        string run_id FK
+        string agent
+        string status
+        text message
+    }
+    DRAFTS {
+        uuid id PK
+        string run_id FK
+        json content
+        json checked
+    }
+    APPROVALS {
+        uuid id PK
+        string run_id FK
+        uuid user_id FK
+        string item_id
+        string decision "approve | edit | reject"
+    }
